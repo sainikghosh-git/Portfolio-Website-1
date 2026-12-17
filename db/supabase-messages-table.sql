@@ -48,36 +48,12 @@ CREATE INDEX IF NOT EXISTS messages_archived_idx   ON public.messages (archived)
 -- Row Level Security (RLS)
 -- ──────────────────────────────────────────────────────────────
 
--- Enable RLS — no one can read/write unless a policy allows it.
+-- Backend-only message access. Safe to repeat. No message data is changed.
+BEGIN;
 ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
-
--- PUBLIC: allow anonymous INSERT only (the contact form).
--- No SELECT/UPDATE/DELETE is allowed from the browser.
-CREATE POLICY "public_can_insert_messages"
-  ON public.messages
-  FOR INSERT
-  TO anon
-  WITH CHECK (true);
-
--- SERVICE ROLE: the Vercel /api/contact function runs with the service-role
--- key, which bypasses RLS entirely — no extra policy needed for that.
-
--- AUTHENTICATED (admin): only a signed-in user can read or update messages.
--- Connect your Supabase Auth user to the admin panel to use this.
-CREATE POLICY "admin_can_select_messages"
-  ON public.messages
-  FOR SELECT
-  TO authenticated
-  USING (true);
-
-CREATE POLICY "admin_can_update_messages"
-  ON public.messages
-  FOR UPDATE
-  TO authenticated
-  USING (true)
-  WITH CHECK (true);
-
--- ──────────────────────────────────────────────────────────────
--- Verify
--- ──────────────────────────────────────────────────────────────
--- SELECT * FROM public.messages ORDER BY created_at DESC LIMIT 10;
+REVOKE ALL PRIVILEGES ON TABLE public.messages FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS "public_can_insert_messages" ON public.messages;
+DROP POLICY IF EXISTS "admin_can_select_messages" ON public.messages;
+DROP POLICY IF EXISTS "admin_can_update_messages" ON public.messages;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.messages TO service_role;
+COMMIT;

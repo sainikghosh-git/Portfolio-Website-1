@@ -39,7 +39,7 @@
       // fall through with empty data
     }
 
-    if (res.status === 401) {
+    if (res.status === 401 && path !== '/api/admin/login') {
       show('login');
       return { unauthorized: true };
     }

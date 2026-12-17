@@ -157,6 +157,17 @@ test('contact: caps field lengths', () => {
   assert.strictEqual(r.values.message.length, 2000);
 });
 
+test('contact: accepts exact limits and rejects oversized fields', () => {
+  const fields = { name: 'A'.repeat(80), email: 'a'.repeat(248) + '@b.com',
+    subject: 's'.repeat(120), message: 'm'.repeat(2000) };
+  assert.ok(validateContact(fields).valid);
+  for (const [key, value] of Object.entries(fields)) {
+    const result = validateContact({ ...fields, [key]: value + 'x' });
+    assert.strictEqual(result.valid, false);
+    assert.ok(result.errors[key]);
+  }
+});
+
 // The regression: \n is 0x0A and sits inside \u0000-\u001F. Stripping that whole
 // range silently flattened every multi-paragraph message onto one line.
 test('contact: PRESERVES newlines in message body', () => {

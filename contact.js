@@ -44,6 +44,7 @@
     };
 
     submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
     setStatus('Sending…');
 
     try {
@@ -68,7 +69,8 @@
             if (el) el.setAttribute('aria-invalid', 'true');
           });
         }
-        setStatus(data.error || 'Could not send. Please try again.', 'err');
+        form.querySelector('[aria-invalid=true]')?.focus();
+        setStatus(Object.values(data.fields || {}).join(' ') || data.error || 'Could not send. Please try again.', 'err');
         return;
       }
 
@@ -78,6 +80,7 @@
       setStatus('Network error. Please email me directly.', 'err');
     } finally {
       submitBtn.disabled = false;
+      submitBtn.textContent = 'SEND MESSAGE';
     }
   });
 })();

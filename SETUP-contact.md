@@ -28,12 +28,32 @@ db/schema.sql         legacy Neon schema (kept for reference; do not use)
 
 ---
 
-## 1. Create the table
+## 1. Configure message access
 
-In the Supabase Dashboard → **SQL Editor**, paste and run
-`db/supabase-messages-table.sql`. It creates the `messages` table with RLS
-enabled (public insert only from the form; the API uses the service-role key,
-which bypasses RLS).
+For a new database, run `db/supabase-messages-table.sql` in Supabase SQL Editor.
+For an existing installation, review and run only `db/restrict-message-access.sql`
+after approval. Confirm the API has the server-only service role configured first.
+The transaction removes browser grants and three legacy policies without changing rows.
+
+Before and after migration, compare `SELECT count(*) FROM public.messages;` during a quiet period.
+Verify RLS is enabled and review any remaining policies in the dashboard.
+This query should return false for both browser roles and true for service_role
+for each operation, including any column grants.
+
+```sql
+SELECT r, op, CASE WHEN op = 'DELETE'
+  THEN has_table_privilege(r, 'public.messages', op)
+  ELSE has_any_column_privilege(r, 'public.messages', op)
+END AS allowed
+FROM unnest(ARRAY['anon','authenticated','service_role']) AS roles(r)
+CROSS JOIN unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE']) AS ops(op);
+```
+
+Investigate unexpected grants before relying on the restriction. Verify contact
+submission and admin access in staging using a test message.
+
+For local preview, supply a development-only `ADMIN_PASSWORD_HASH` in the process
+environment to enable inbox login. The preview uses in-memory messages.
 
 ---
 
@@ -120,9 +140,9 @@ read by JavaScript, so an XSS bug can't exfiltrate it.
 sends parameterized PostgREST requests, and message ids are validated as UUIDs
 before they reach the database. User input is never concatenated into a query.
 
-**Supabase RLS** — the `messages` table denies all browser access except public
-INSERT. Reads/updates/deletes only happen from the server-side API with the
-service-role key, behind your admin password.
+**Supabase RLS** — The service role bypasses RLS. Only server functions should
+use it. The public form posts to `/api/contact`. Inbox operations require the
+custom admin cookie. Supabase Auth sign-in does not confer inbox access.
 
 **Spam** — a honeypot field (`website`) that people can't see but bots fill;
 bot submissions return success so the bot gets no feedback. Plus per-IP rate

@@ -55,7 +55,12 @@ function validateContact(payload) {
   if (name.length < 2) errors.name = 'Please enter your name.';
   if (!EMAIL_RE.test(email)) errors.email = 'Please enter a valid email address.';
   if (message.length < 10) errors.message = 'Message must be at least 10 characters.';
-  if (message.length > LIMITS.message) errors.message = 'Message is too long.';
+  // Reject oversized submissions even though returned values are capped.
+  for (const [field, max] of Object.entries(LIMITS)) {
+    if (typeof payload?.[field] === 'string' && payload[field].length > max) {
+      errors[field] = 'Maximum length is ' + max + ' characters.';
+    }
+  }
 
   return {
     values: { name, email, subject, message },

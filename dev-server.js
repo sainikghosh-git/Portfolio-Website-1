@@ -15,15 +15,6 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 process.env.SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('base64url');
-process.env.ADMIN_PASSWORD_HASH =
-  process.env.ADMIN_PASSWORD_HASH ||
-  (() => {
-    // Matches the password printed at startup.
-    const pw = 'WyPZ-PmYeg5ZV39Cdohk6q4_';
-    const salt = crypto.randomBytes(16);
-    return `pbkdf2-sha256$600000$${salt.toString('hex')}$` +
-      crypto.pbkdf2Sync(pw, salt, 600000, 32, 'sha256').toString('hex');
-  })();
 
 const { validateContact } = require('./api/_lib/validate.js');
 const { rateLimit, clientIp } = require('./api/_lib/rate-limit.js');
@@ -31,13 +22,16 @@ const { verifyPassword, isAuthenticated, setSessionCookie, clearSessionCookie } 
   require('./api/_lib/auth.js');
 
 const PORT = 8080;
-const ROOT = __dirname;
+const ROOT = fs.realpathSync(__dirname);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webp': 'image/webp',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -121,7 +115,6 @@ async function handleApi(req, res, pathname) {
       is_read: false,
       created_at: new Date().toISOString(),
     });
-    console.log(`  [contact] stored "${result.values.subject || '(no subject)'}" from ${result.values.email}`);
     return sendJson(res, 200, { ok: true });
   }
 
@@ -191,15 +184,38 @@ function buildCookie() {
 }
 
 // ---- static files ----
-function serveStatic(req, res, pathname) {
-  let rel = decodeURIComponent(pathname);
-  if (rel === '/') rel = '/index.html';
+const PUBLIC_FILES = new Set([
+  '/index.html', '/admin.html', '/style.css', '/app.js', '/admin.js',
+  '/robots.txt', '/sitemap.xml', '/contact.js', '/port1.jpg', '/google54e2507a54b9aa41.html',
+]);
 
-  const full = path.join(ROOT, rel);
-  if (!full.startsWith(ROOT)) {
-    res.writeHead(403); return res.end('Forbidden');
+for (const folder of ['icons', 'projects']) {
+  for (const file of fs.readdirSync(path.join(ROOT, 'media', folder))) {
+    if (/^[a-z0-9]+\.(svg|webp|png)$/.test(file)) PUBLIC_FILES.add('/media/' + folder + '/' + file);
+  }
+}
+for (let i = 1; i <= 192; i++) {
+  PUBLIC_FILES.add('/media/wide/' + i + '.webp');
+  PUBLIC_FILES.add('/media/small/' + i + '.webp');
+}
+
+function serveStatic(req, res, pathname) {
+  if (pathname === '/') pathname = '/index.html';
+  if (pathname === '/admin') pathname = '/admin.html';
+  const frame = /^\/video_frames_png\/frame_(\d{6})\.png$/.exec(pathname);
+  if (!PUBLIC_FILES.has(pathname) && !(frame && +frame[1] >= 1 && +frame[1] <= 192)) {
+    res.writeHead(404);
+    return res.end('Not found');
   }
 
+  const full = path.join(ROOT, pathname);
+  // Reject symlinks in both the filename and its parent directory.
+  try {
+    if (fs.realpathSync(full) !== full) throw new Error('Unexpected path');
+  } catch {
+    res.writeHead(404);
+    return res.end('Not found');
+  }
   fs.readFile(full, (err, data) => {
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -211,7 +227,7 @@ function serveStatic(req, res, pathname) {
 }
 
 const server = http.createServer((req, res) => {
-  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const pathname = req.url.split('?', 1)[0];
 
   if (pathname.startsWith('/api/')) {
     handleApi(req, res, pathname).catch((e) => {
@@ -224,15 +240,11 @@ const server = http.createServer((req, res) => {
   serveStatic(req, res, pathname);
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '127.0.0.1', () => {
   console.log('');
   console.log('  Local preview running\n');
-  console.log('    Site   http://localhost:' + PORT);
-  console.log('    Inbox  http://localhost:' + PORT + '/admin.html');
-  console.log('    Hash   http://localhost:' + PORT + '/db/hash-password.html');
-  console.log('');
-  console.log('  Admin password:  WyPZ-PmYeg5ZV39Cdohk6q4_');
-  console.log('');
+  console.log('    Site   http://127.0.0.1:' + PORT);
+  console.log('    Inbox  http://127.0.0.1:' + PORT + '/admin.html');
   console.log('  Inbox starts empty. Messages are in memory and reset on stop.');
   console.log('  (SEED_DEMO=1 node dev-server.js to add a sample row)');
   console.log('  Press Ctrl+C to stop.\n');

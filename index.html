@@ -3,8 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Sainik Ghosh — B.Tech CSE &amp; AI Undergrad | Portfolio</title>
-  <meta name="description" content="Portfolio of Sainik Ghosh. First-year B.Tech Computer Science & AI student at Vedam School of Technology (partnership of Ajeenkya DY Patil University). Focused on AI, Data Science, Python, Java, and modern software development.">
+  <title>Sainik Ghosh — Student Developer &amp; Product Builder</title>
+  <meta name="description" content="Explore UniSpent, InvoiceSide and other projects by Sainik Ghosh, a Computer Science and AI undergraduate in Pune open to internships, freelance work and collaborations.">
+  <link rel="canonical" href="https://portfolio-website-1-sainikghosh.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-website-1-sainikghosh.vercel.app/">
+  <meta property="og:title" content="Sainik Ghosh — Student Developer &amp; Product Builder">
+  <meta property="og:description" content="Explore UniSpent, InvoiceSide and other projects by Sainik Ghosh, a Computer Science and AI undergraduate in Pune open to internships, freelance work and collaborations.">
+  <meta property="og:image" content="https://portfolio-website-1-sainikghosh.vercel.app/video_frames_png/frame_000001.png">
+  <meta property="og:image:alt" content="Sainik Ghosh's cinematic portfolio portrait">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person",
+      "name": "Sainik Ghosh",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/",
+      "sameAs": [
+        "https://github.com/sainikghosh-git",
+        "https://www.linkedin.com/in/sainik-ghosh",
+        "https://leetcode.com/u/sainikghosh123/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "UniSpent",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      },
+      "description": "I designed UniSpent around the way Indian students spend money. Track an allowance across wallets, scan receipts, split bills with friends and plan savings in rupees. The installable app works without connecting a bank account.",
+      "url": "https://github.com/sainikghosh-git/UniSpent"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "InvoiceSide",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      },
+      "description": "An invoicing workspace for freelancers and small businesses. Organize drafts and finalized invoices, customize a template, add a signature and download a PDF from one dashboard.",
+      "url": "https://github.com/sainikghosh-git/InvoiceSide"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "LerQEN",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      },
+      "description": "A study concept for Indian engineering students that turns YouTube lessons into a study plan. It explores focused sessions, active recall and spaced revision.",
+      "url": "https://lerqen.vercel.app/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Confiiva",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      },
+      "description": "A responsive, frontend-only prototype for rehearsing interviews, introductions and difficult conversations. I used motion and visual storytelling to explore how a practice session could feel.",
+      "url": "https://confiiva.vercel.app/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Interactive Personal Portfolio",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      },
+      "description": "The portrait follows your scroll through a 192-frame sequence. I paired the Canvas renderer with optional audio feedback and a private contact inbox.",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/"
+    }
+  ]
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,27 +83,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e0d11'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23f5f5f7' text-anchor='middle'>SG</text></svg>">
 </head>
 <body>
-  <!-- Preloader Screen -->
-  <div id="preloader" class="preloader">
-    <div class="preloader-backdrop"></div>
-    <div class="preloader-card">
-      <div class="preloader-spinner-box">
-        <svg class="spinner-svg" viewBox="0 0 50 50">
-          <circle class="spinner-track" cx="25" cy="25" r="20" fill="none" stroke-width="2.5"></circle>
-          <circle id="spinner-fill" class="spinner-fill" cx="25" cy="25" r="20" fill="none" stroke-width="2.5"></circle>
-        </svg>
-        <span id="load-percentage" class="load-percentage">0%</span>
-      </div>
-      <div class="preloader-info">
-        <p class="preloader-title">INITIALIZING EXPERIENCE</p>
-        <p id="preloader-subtext" class="preloader-subtext">Buffering high-resolution frames...</p>
-      </div>
-      <div class="progress-bar-track">
-        <div id="progress-bar-fill" class="progress-bar-fill"></div>
-      </div>
-    </div>
-  </div>
-
+  <a class="skip" href="#main-content">Skip to content</a>
   <!-- Top Progress Bar -->
   <div class="timeline-bar" aria-hidden="true">
     <div id="timeline-progress" class="timeline-progress"></div>
@@ -40,24 +91,14 @@
 
   <!-- Permanent Fixed Canvas Background (Sainik's 192-Frame Video Sequence) -->
   <div class="canvas-stage" id="stage" aria-hidden="true">
+    <picture class="still">
+      <source media="(max-width: 899px)" srcset="media/small/1.webp" type="image/webp">
+      <source srcset="media/wide/1.webp" type="image/webp">
+      <img src="port1.jpg" alt="">
+    </picture>
     <canvas id="sequence-canvas"></canvas>
     <div class="stage-overlay"></div>
   </div>
-
-  <!-- Minimal Frame HUD Counter (Bottom Right) -->
-  <aside class="frame-hud" aria-label="Animation Frame Status">
-    <div class="hud-pill">
-      <span class="hud-dot"></span>
-      <span class="hud-label">FRAME</span>
-      <span class="hud-count">
-        <strong id="frame-current">001</strong>
-        <span class="hud-sep">/</span>
-        <span class="hud-total">192</span>
-      </span>
-      <span class="hud-divider"></span>
-      <span id="frame-pct" class="hud-pct">0%</span>
-    </div>
-  </aside>
 
   <!-- Sticky Top Navigation Header -->
   <header class="site-header" id="header">
@@ -71,16 +112,22 @@
         <ul class="nav-list">
           <li><a href="#about" class="nav-link">ABOUT</a></li>
           <li><a href="#work" class="nav-link">PROJECTS</a></li>
-          <li><a href="#capabilities" class="nav-link">CAPABILITIES</a></li>
           <li><a href="#skills" class="nav-link">SKILLS</a></li>
-          <li><a href="#process" class="nav-link">PROCESS</a></li>
           <li><a href="#contact" class="nav-link">CONTACT</a></li>
         </ul>
       </nav>
 
+
+      <button id="sound" type="button" aria-label="Mute sound" aria-pressed="false" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 4 5 9H2v6h3l6 5Z"/>
+          <path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/>
+          <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
       <div class="header-action">
         <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer" class="btn-talk" aria-label="Open LinkedIn Profile">
-          <span class="talk-in-icon">in</span>
+          <img width="18" height="18" src="media/icons/linkedin.svg" alt="" class="ink">
           <span class="btn-text">LINKEDIN</span>
           <span class="btn-arrow-diag">↗</span>
         </a>
@@ -96,51 +143,30 @@
   </header>
 
   <!-- Main Website Content Container -->
-  <main class="page-content" id="main-content">
+  <main class="page-content" id="main-content" tabindex="-1">
 
     <!-- 1. HERO SECTION -->
     <section class="hero-section" id="hero">
       <div class="hero-grid">
         <div class="hero-text-col">
-          <span class="hero-kicker">
-            <span class="sparkle-icon">✦</span> FIRST-YEAR B.TECH CSE &amp; AI UNDERGRAD
-          </span>
-          
+          <span class="hero-kicker">COMPUTER SCIENCE &amp; AI UNDERGRADUATE</span>
           <h1 class="hero-title">
             <span class="title-line">SAINIK</span>
             <span class="title-line highlight-name">GHOSH</span>
           </h1>
 
           <div class="hero-role-bar">
-            <span class="role-pill">Aspiring AI &amp; Software Developer</span>
-            <span class="role-school">Vedam School of Technology &bull; ADYPU</span>
+            <span class="role-pill">Student Developer &amp; Product Builder</span>
+            <span class="role-school">Vedam School of Technology · ADYPU</span>
           </div>
-
-          <p class="hero-description">
-            First-year Computer Science &amp; AI undergraduate passionate about Artificial Intelligence, Data Science, and software development. Focused on mastering programming, algorithms, and practical technologies through continuous hands-on learning.
-          </p>
-
+          <p class="hero-description">I build practical digital products while exploring software development, artificial intelligence and emerging technologies. I enjoy turning ideas into working applications and solving real-world problems through technology.</p>
           <div class="hero-actions">
-            <a href="#about" class="btn-primary">
-              <span>ABOUT ME</span>
-              <span class="btn-arrow-diag">↗</span>
-            </a>
-            <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer" class="btn-ghost linkedin-hero-btn">
-              <span class="social-in-badge">in</span>
-              <span>CONNECT ON LINKEDIN</span>
-              <span class="btn-arrow-diag">↗</span>
-            </a>
+            <a href="#work" class="btn-primary">Explore My Work <span aria-hidden="true">↓</span></a>
+            <a href="#contact" class="btn-ghost">Get in Touch</a>
           </div>
         </div>
-
-        <div class="hero-meta-col" style="margin-top: 180px; transform: translateX(220px);">
-          <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer" class="availability-card" aria-label="LinkedIn Profile">
-            <div class="avail-text">
-              <span class="avail-sub">BUILDING AI PRODUCTS</span>
-              <strong class="avail-main">SHIPPING PROJECTS</strong>
-              <span class="avail-tag">OPEN TO INTERNSHIPS • OPPORTUNITIES <span class="btn-arrow-diag">↗</span></span>
-            </div>
-          </a>
+        <div class="hero-meta-col">
+          <a class="availability-card" href="#contact">Open to internships, freelance opportunities and collaborations.</a>
         </div>
       </div>
 
@@ -153,590 +179,140 @@
       </div>
     </section>
 
-    <!-- 2. STATS COUNTER BAR (REALISTIC & GROUNDED) -->
-    <section class="stats-section" aria-label="Highlights">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon-wrap">
-            <span class="stat-icon">✦</span>
-          </div>
-          <div class="stat-meta">
-            <strong class="stat-number">4</strong>
-            <span class="stat-label">LANGUAGES (PYTHON, JAVA, HTML, CSS)</span>
-          </div>
-        </div>
 
-        <div class="stat-card">
-          <div class="stat-icon-wrap">
-            <svg class="stat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-          </div>
-          <div class="stat-meta">
-            <strong class="stat-number">5+</strong>
-            <span class="stat-label">PRACTICAL &amp; ACADEMIC BUILDS</span>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon-wrap">
-            <svg class="stat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-            </svg>
-          </div>
-          <div class="stat-meta">
-            <strong class="stat-number">1st</strong>
-            <span class="stat-label">YEAR B.TECH CSE &amp; AI</span>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon-wrap">
-            <svg class="stat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-          </div>
-          <div class="stat-meta">
-            <strong class="stat-number">100%</strong>
-            <span class="stat-label">LEARNING VELOCITY &amp; DRIVE</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ABOUT ME SECTION -->
-    <section class="about-section" id="about">
-      <div class="about-card">
-        <div class="about-header">
-          <span class="about-tag">
-            <span class="sparkle-icon">✦</span> ABOUT ME
-          </span>
-          <h2 class="about-headline">
-            Passionate About AI, Data Science &amp; Solving Problems Through Code
-          </h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-main-text">
-            <p class="about-p lead">
-              I’m a <strong>Computer Science &amp; Artificial Intelligence student</strong> at <strong>Vedam School of Technology</strong> (in partnership with <strong>Ajeenkya DY Patil University</strong>), passionate about Artificial Intelligence, Data Science, Software Development, and emerging technologies.
-            </p>
-            <p class="about-p">
-              I enjoy understanding how technology works beneath the surface, solving problems through code, and turning ideas into practical, reliable solutions. Currently, I’m focused on strengthening my skills in programming (Python, Java), data structures, algorithms, and software development through continuous learning and hands-on projects.
-            </p>
-            <p class="about-p">
-              My long-term goal is to build an impactful career in AI and Data Science — creating intelligent systems that solve real-world problems and make a meaningful difference. I’m also interested in technology-driven innovation, product development, and entrepreneurship. Alongside technical knowledge, I actively cultivate my communication, teamwork, leadership, and problem-solving abilities.
-            </p>
-            <div class="about-quote">
-              <span class="quote-bar"></span>
-              <p class="quote-text">
-                "I’m constantly learning, experimenting, and building, with the goal of becoming a skilled, adaptable, and impactful technology professional who creates solutions that truly matter and inspire."
-              </p>
-            </div>
-
-            <div class="about-cta-row">
-              <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span class="social-in-badge dark">in</span>
-                <span>CONNECT ON LINKEDIN</span>
-                <span class="btn-arrow-diag">↗</span>
-              </a>
-              <a href="#work" class="btn-ghost">
-                <span>VIEW MY WORK</span>
-                <span class="btn-arrow-down">↓</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="about-sidebar">
-            <div class="info-block">
-              <span class="info-tag">INSTITUTION</span>
-              <h3 class="info-val">Vedam School of Technology</h3>
-              <p class="info-desc">In partnership with Ajeenkya DY Patil University</p>
-            </div>
-
-            <div class="info-block">
-              <span class="info-tag">ACADEMIC PROGRAM</span>
-              <h3 class="info-val">B.Tech in Computer Science &amp; AI</h3>
-              <p class="info-desc">1st Year Undergrad &bull; Cohort 2026–2030</p>
-            </div>
-
-            <div class="info-block">
-              <span class="info-tag">CORE PURSUITS</span>
-              <div class="info-tags-cloud">
-                <span class="tag-pill">Artificial Intelligence</span>
-                <span class="tag-pill">Data Science</span>
-                <span class="tag-pill">Python &amp; Java</span>
-                <span class="tag-pill">Agentic AI Tools</span>
-                <span class="tag-pill">DSA Foundations</span>
-                <span class="tag-pill">Communication &amp; Leadership</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FEATURED WORK SECTION (REALISTIC PROJECTS) -->
-    <section class="work-section" id="work">
-      <div class="section-header">
+    <section class="band bio" id="about">
+      <h2 class="eyebrow">About me</h2>
+      <div class="bio-layout">
         <div>
-          <span class="section-kicker">PORTFOLIO</span>
-          <h2 class="section-title">FEATURED WORK</h2>
+          <h3>I'm Sainik, a student developer based in Pune, India.</h3>
+          <p>I like starting with a problem I recognize, like keeping track of shared expenses or making time to revise a lecture. I sketch the simplest version, build it and see where it gets awkward to use.</p>
+          <p>Alongside software development, I’m exploring AI, data science and how emerging technologies can help people with everyday tasks.</p>
         </div>
-        <a href="#contact" class="section-link">
-          <span>GET IN TOUCH</span>
-          <span class="arrow-right">→</span>
-        </a>
-      </div>
-
-            <div class="work-grid">
-        <!-- Project 1: Confiiva -->
-        <article class="work-card">
-          <div class="work-preview preview-ai">
-            <div class="work-glow"></div>
-            <div class="preview-mockup">
-              <div class="mockup-header">
-                <span class="mock-dot"></span>
-                <span class="mock-dot"></span>
-                <span class="mock-dot"></span>
-                <span class="mock-title">Confiiva // Social Confidence</span>
-              </div>
-              <div class="mockup-body">
-                <div class="mock-stat-badge">
-                  <span class="stat-label">4-Stage Confidence Ladder</span>
-                  <strong class="stat-val">AI Coaching &bull; Human Connection</strong>
-                </div>
-                <div class="mock-lines">
-                  <span class="m-line l1"></span>
-                  <span class="m-line l2"></span>
-                  <span class="m-line l3"></span>
-                </div>
-              </div>
-            </div>
+        <div class="education">
+          <div class="schools">
+            <img src="media/icons/vedam.webp" loading="lazy" alt="">
+            <img src="media/icons/adypu.png" loading="lazy" alt="">
           </div>
-          <div class="work-content">
-            <div class="work-info">
-              <h3 class="work-name">Confiiva</h3>
-              <p class="work-tags">REACT &bull; TYPESCRIPT &bull; AI SPEECH COACHING</p>
-            </div>
-            <a href="https://confiiva.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-btn" aria-label="View Confiiva Project">
-              <span class="btn-arrow-diag">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="work-card">
-          <div class="work-preview preview-web">
-            <div class="work-glow"></div>
-            <div class="preview-mockup">
-              <div class="mockup-header">
-                <span class="mock-dot"></span>
-                <span class="mock-dot"></span>
-                <span class="mock-dot"></span>
-                <span class="mock-title">Canvas // 60FPS Video Sequence</span>
-              </div>
-              <div class="mockup-body mockup-center">
-                <div class="mockup-sphere">
-                  <div class="sphere-inner"></div>
-                </div>
-                <p class="mockup-hero-text">Dynamic Scroll Animation</p>
-              </div>
-            </div>
-          </div>
-          <div class="work-content">
-            <div class="work-info">
-              <h3 class="work-name">Interactive Canvas Portfolio</h3>
-              <p class="work-tags">HTML5 &bull; CSS3 &bull; JAVASCRIPT &bull; CANVAS 2D</p>
-            </div>
-            <a href="#hero" class="work-btn" aria-label="View Canvas Animation">
-              <span class="btn-arrow-diag">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="work-card">
-          <div class="work-preview preview-java">
-            <div class="work-glow"></div>
-            <div class="preview-mockup mockup-phone">
-              <div class="phone-screen">
-                <div class="phone-notch"></div>
-                <div class="phone-stat-ring">
-                  <span class="ring-val">JAVA</span>
-                  <span class="ring-lbl">DSA</span>
-                </div>
-                <div class="phone-list">
-                  <span class="p-item active">OOP Architectures</span>
-                  <span class="p-item">Array & String Algorithms</span>
-                  <span class="p-item">Problem Solving Core</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="work-content">
-            <div class="work-info">
-              <h3 class="work-name">Java Problem Solving Suite</h3>
-              <p class="work-tags">JAVA &bull; OOP CONCEPTS &bull; DSA FOUNDATIONS</p>
-            </div>
-            <a href="https://leetcode.com/u/sainikghosh123/" target="_blank" rel="noopener noreferrer" class="work-btn" aria-label="View Java Project">
-              <span class="btn-arrow-diag">↗</span>
-            </a>
-          </div>
-        </article>
-      </div>   </section>
-
-    <!-- 5. CORE CAPABILITIES & TOOLS/TECHNOLOGIES SECTION -->
-    <section class="split-section" id="capabilities">
-      <div class="split-grid">
-        
-        <!-- Left: Core Capabilities -->
-        <div class="capabilities-column">
-          <span class="section-kicker">EXPERTISE</span>
-          <h2 class="section-title">CORE CAPABILITIES</h2>
-          <div class="capabilities-list">
-            
-            <div class="capability-item">
-              <div class="cap-icon-box">
-                <svg class="cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-              </div>
-              <div class="cap-details">
-                <h3 class="cap-title">AI &amp; GENAI WORKFLOWS</h3>
-                <p class="cap-desc">
-                  Utilizing tools like Google Antigravity, GitHub Copilot, OpenCode, and Generative AI to accelerate development.
-                </p>
-              </div>
-            </div>
-
-            <div class="capability-item">
-              <div class="cap-icon-box">
-                <svg class="cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <div class="cap-details">
-                <h3 class="cap-title">PROGRAMMING &amp; SOFTWARE DEV</h3>
-                <p class="cap-desc">
-                  Developing clean, structured code in Python and Java, focusing on logic, maintainability, and real-world problem solving.
-                </p>
-              </div>
-            </div>
-
-            <div class="capability-item">
-              <div class="cap-icon-box">
-                <svg class="cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-              </div>
-              <div class="cap-details">
-                <h3 class="cap-title">WEB TECHNOLOGIES</h3>
-                <p class="cap-desc">
-                  Building responsive, visually compelling interfaces with semantic HTML, modern CSS, dynamic Canvas, and client-side scripts.
-                </p>
-              </div>
-            </div>
-
-            <div class="capability-item">
-              <div class="cap-icon-box">
-                <svg class="cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </div>
-              <div class="cap-details">
-                <h3 class="cap-title">DATA STRUCTURES &amp; ALGORITHMS</h3>
-                <p class="cap-desc">
-                  Building deep problem-solving skills in Java DSA to write computationally efficient and mathematically sound algorithms.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Academic Program (Left Column) -->
-          <div class="tools-group edu-group" style="margin-top: 36px;">
-            <span class="group-label">ACADEMIC PROGRAM</span>
-            <div class="edu-card">
-              <div class="edu-icon">🎓</div>
-              <div class="edu-info">
-                <h4 class="edu-title">Vedam School of Technology</h4>
-                <p class="edu-sub">Partnership of Ajeenkya DY Patil University</p>
-                <p class="edu-sub-small">B.Tech in Computer Science &amp; AI &bull; 1st Year Undergrad</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Tools, Technologies & Active Learning -->
-        <div class="tools-column" id="skills">
-          <span class="section-kicker">TOOLKIT</span>
-          <h2 class="section-title">TOOLS &amp; TECHNOLOGIES</h2>
-
-          <!-- Skills Known -->
-          <div class="tools-group">
-            <div class="learning-header" style="margin-bottom: 16px;">
-              <span class="group-label">PROVEN PROFICIENCIES</span>
-              <span class="learning-status-pill">
-                <span class="pulse-dot"></span> CORE SKILLS
-              </span>
-            </div>
-            <div class="skills-grid">
-              <div class="skill-badge known">
-                <span class="skill-icon">🐍</span>
-                <span class="skill-name">Python</span>
-              </div>
-              <div class="skill-badge known">
-                <span class="skill-icon">☕</span>
-                <span class="skill-name">Java</span>
-              </div>
-              <div class="skill-badge known">
-                <span class="skill-icon">🌐</span>
-                <span class="skill-name">HTML5</span>
-              </div>
-              <div class="skill-badge known">
-                <span class="skill-icon">🎨</span>
-                <span class="skill-name">CSS3</span>
-              </div>
-              <div class="skill-badge known special-ai">
-                <span class="skill-icon">⚡</span>
-                <span class="skill-name">Google Antigravity</span>
-              </div>
-              <div class="skill-badge known special-ai">
-                <span class="skill-icon">🤖</span>
-                <span class="skill-name">GitHub Copilot</span>
-              </div>
-              <div class="skill-badge known special-ai">
-                <span class="skill-icon">✨</span>
-                <span class="skill-name">Generative AI</span>
-              </div>
-              <div class="skill-badge known special-ai">
-                <span class="skill-icon">✍️</span>
-                <span class="skill-name">Prompt Engineering</span>
-              </div>
-              <div class="skill-badge known special-ai">
-                <span class="skill-icon">🧰</span>
-                <span class="skill-name">OpenCode</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Skills Currently Learning -->
-          <div class="tools-group learning-group">
-            <div class="learning-header">
-              <span class="group-label">CURRENTLY EXPANDING &amp; LEARNING</span>
-              <span class="learning-status-pill">
-                <span class="pulse-dot"></span> ACTIVE PURSUIT
-              </span>
-            </div>
-            
-            <div class="learning-cards-grid">
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">IN PROGRESS</span>
-                  <span class="learn-cat">Language</span>
-                </div>
-                <h4 class="learn-title">JavaScript (ES6+)</h4>
-                <p class="learn-desc">Modern asynchronous JS, event loop mastery, functional programming, and web APIs.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">IN PROGRESS</span>
-                  <span class="learn-cat">Cutting-Edge</span>
-                </div>
-                <h4 class="learn-title">Agentic AI</h4>
-                <p class="learn-desc">Building autonomous agent workflows, tool use, and multi-step task orchestration.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">STARTING NOW</span>
-                  <span class="learn-cat">Frontend Library</span>
-                </div>
-                <h4 class="learn-title">React.js</h4>
-                <p class="learn-desc">Component-driven UI architecture, hooks, state management, and modern SPA lifecycle.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">IN PROGRESS</span>
-                  <span class="learn-cat">Core CS</span>
-                </div>
-                <h4 class="learn-title">DSA in Java</h4>
-                <p class="learn-desc">Data structures, algorithmic efficiency, computational complexity, and problem solving.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">ACTIVE LEARNING</span>
-                  <span class="learn-cat">Creative Media</span>
-                </div>
-                <h4 class="learn-title">Video Editing &amp; Motion</h4>
-                <p class="learn-desc">Visual storytelling, pacing, cinematic transitions, and creative post-production.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">CONTINUOUS</span>
-                  <span class="learn-cat">Cutting-Edge</span>
-                </div>
-                <h4 class="learn-title">Emerging AI Tools</h4>
-                <p class="learn-desc">Constantly exploring new LLM frameworks, agent tools, prompt design, and generative models.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">STARTING NOW</span>
-                  <span class="learn-cat">Professional</span>
-                </div>
-                <h4 class="learn-title">Entrepreneurship Skills</h4>
-                <p class="learn-desc">Understanding product strategy, team building, GTM, funding fundamentals, and scaling ideas.</p>
-              </div>
-
-              <div class="learning-card">
-                <div class="learn-top">
-                  <span class="learn-badge">EXPANDING</span>
-                  <span class="learn-cat">Professional</span>
-                </div>
-                <h4 class="learn-title">Communication Skills</h4>
-                <p class="learn-desc">Clear technical articulation, cross-functional collaboration, teamwork, and leadership.</p>
-              </div>
-            </div>
-          </div>
-
+          <strong>B.Tech Computer Science &amp; Artificial Intelligence</strong>
+          <p>Vedam School of Technology in partnership with Ajeenkya DY Patil University (ADYPU)</p>
+          <span>2026–2030</span>
         </div>
       </div>
     </section>
 
-    <!-- 6. DEVELOPMENT PROCESS SECTION -->
-    <section class="process-section" id="process">
-      <div class="process-intro">
-        <span class="process-kicker">METHODOLOGY</span>
-        <h2 class="section-title">MY DEVELOPMENT PROCESS</h2>
+    <section class="band" id="work">
+      <h2 class="band-title">Featured projects</h2>
+      <div class="showcase">
+        <article class="project">
+          <div class="preview"><img loading="lazy" decoding="async" src="media/projects/unispent.webp" width="1440" height="825" alt="UniSpent landing page with a wallet illustration and a safe-to-spend summary"></div>
+          <div class="project-info">
+            <span class="eyebrow">Student finance</span>
+            <h3>UniSpent</h3>
+            <p>I designed UniSpent around the way Indian students spend money. Track an allowance across wallets, scan receipts, split bills with friends and plan savings in rupees. The installable app works without connecting a bank account.</p>
+            <p class="stack">Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Node.js · Express · Prisma · PostgreSQL · Neon</p>
+            <a href="https://github.com/sainikghosh-git/UniSpent" target="_blank" rel="noopener noreferrer" aria-label="UniSpent — View on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project">
+          <div class="preview"><img loading="lazy" decoding="async" src="media/projects/invoiceside.webp" width="1440" height="829" alt="InvoiceSide homepage with a floating invoice on a blue grid"></div>
+          <div class="project-info">
+            <span class="eyebrow">Business productivity</span>
+            <h3>InvoiceSide</h3>
+            <p>An invoicing workspace for freelancers and small businesses. Organize drafts and finalized invoices, customize a template, add a signature and download a PDF from one dashboard.</p>
+            <p class="stack">Next.js · React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB</p>
+            <a href="https://github.com/sainikghosh-git/InvoiceSide" target="_blank" rel="noopener noreferrer" aria-label="InvoiceSide — View on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
+      <h2 class="band-title secondary">More selected work</h2>
+      <div class="selected">
+        <article class="project">
+          <div class="preview"><img loading="lazy" decoding="async" src="media/projects/lerqen.webp" width="1440" height="828" alt="LerQEN study dashboard concept with a chapter plan and recall check"></div>
+          <div class="project-info">
+            <span class="eyebrow">Learning tools</span>
+            <h3>LerQEN</h3>
+            <p>A study concept for Indian engineering students that turns YouTube lessons into a study plan. It explores focused sessions, active recall and spaced revision.</p>
 
-      <div class="process-timeline">
-        <!-- Step 1 -->
-        <div class="process-step">
-          <div class="step-num-box">
-            <span class="step-num">01</span>
-            <span class="step-line"></span>
+            <a href="https://lerqen.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="LerQEN — View website">View website <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="step-card">
-            <div class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </div>
-            <h3 class="step-title">DISCOVER</h3>
-            <p class="step-desc">Deconstructing requirements, researching technologies, and setting clear problem-solving objectives.</p>
+        </article>
+        <article class="project">
+          <div class="preview"><img loading="lazy" decoding="async" src="media/projects/confiiva.webp" width="1440" height="829" alt="Confiiva conversation practice interface against a purple cinematic backdrop"></div>
+          <div class="project-info">
+            <span class="eyebrow">Frontend experiment</span>
+            <h3>Confiiva</h3>
+            <p>A responsive, frontend-only prototype for rehearsing interviews, introductions and difficult conversations. I used motion and visual storytelling to explore how a practice session could feel.</p>
+            <p class="stack">React · TypeScript</p>
+            <a href="https://confiiva.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Confiiva — View website">View website <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
+        </article>
+        <article class="project portfolio-note">
 
-        <!-- Step 2 -->
-        <div class="process-step">
-          <div class="step-num-box">
-            <span class="step-num">02</span>
-            <span class="step-line"></span>
+          <div class="project-info">
+            <span class="eyebrow">Creative web development</span>
+            <h3>Interactive Personal Portfolio</h3>
+            <p>The portrait follows your scroll through a 192-frame sequence. I paired the Canvas renderer with optional audio feedback and a private contact inbox.</p>
+            <p class="stack">HTML · CSS · JavaScript · Canvas 2D · Web Audio API · Node.js · Supabase · Vercel</p>
+            <a href="https://github.com/sainikghosh-git/Portfolio-Website-1" target="_blank" rel="noopener noreferrer" aria-label="Interactive Personal Portfolio — View on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="step-card">
-            <div class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <circle cx="12" cy="12" r="6"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-              </svg>
-            </div>
-            <h3 class="step-title">DEFINE</h3>
-            <p class="step-desc">Designing clean data structures, choosing optimal algorithms, and structuring technical architecture.</p>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="process-step">
-          <div class="step-num-box">
-            <span class="step-num">03</span>
-            <span class="step-line"></span>
-          </div>
-          <div class="step-card">
-            <div class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                <path d="M2 2l7.586 7.586"></path>
-                <circle cx="11" cy="11" r="2"></circle>
-              </svg>
-            </div>
-            <h3 class="step-title">DEVELOP</h3>
-            <p class="step-desc">Writing clean, reliable code in Python, Java, and modern web stacks with AI assistant integration.</p>
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="process-step">
-          <div class="step-num-box">
-            <span class="step-num">04</span>
-            <span class="step-line"></span>
-          </div>
-          <div class="step-card">
-            <div class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </div>
-            <h3 class="step-title">REFINE &amp; TEST</h3>
-            <p class="step-desc">Debugging edge cases, verifying algorithm efficiency, refining UI responsiveness, and continuous tuning.</p>
-          </div>
-        </div>
-
-        <!-- Step 5 -->
-        <div class="process-step">
-          <div class="step-num-box">
-            <span class="step-num">05</span>
-          </div>
-          <div class="step-card">
-            <div class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
-                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
-                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
-                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
-              </svg>
-            </div>
-            <h3 class="step-title">DELIVER</h3>
-            <p class="step-desc">Deploying working builds, learning from project outcomes, and iterating toward high-impact results.</p>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- 7. CONTACT / CTA SECTION -->
+    <section class="band" id="skills">
+      <h2 class="band-title">Technical toolkit</h2>
+        <div class="tool-row"><h3>Programming &amp; foundations</h3><ul>
+          <li><img src="media/icons/python.svg" width="22" height="22" loading="lazy" alt="">Python</li>
+          <li><img src="media/icons/java.svg" width="22" height="22" loading="lazy" alt="">Java</li>
+          <li><img src="media/icons/html5.svg" width="22" height="22" loading="lazy" alt="">HTML</li>
+          <li><img src="media/icons/css3.svg" width="22" height="22" loading="lazy" alt="">CSS</li>
+          <li><img src="media/icons/javascript.svg" width="22" height="22" loading="lazy" alt="">JavaScript</li>
+          <li>Data structures and algorithms</li>
+        </ul></div>
+        <div class="tool-row"><h3>Used in AI-assisted projects</h3><ul>
+          <li><img src="media/icons/typescript.svg" width="22" height="22" loading="lazy" alt="">TypeScript</li>
+          <li><img src="media/icons/react.svg" width="22" height="22" loading="lazy" alt="">React</li>
+          <li><img class="ink" src="media/icons/nextjs.svg" width="22" height="22" loading="lazy" alt="">Next.js</li>
+          <li><img src="media/icons/tailwindcss.svg" width="22" height="22" loading="lazy" alt="">Tailwind CSS</li>
+          <li><img class="ink" src="media/icons/shadcnui.svg" width="22" height="22" loading="lazy" alt="">shadcn/ui</li>
+          <li><img src="media/icons/nodejs.svg" width="22" height="22" loading="lazy" alt="">Node.js</li>
+          <li><img class="ink" src="media/icons/express.svg" width="22" height="22" loading="lazy" alt="">Express</li>
+          <li>REST APIs</li>
+          <li><img src="media/icons/postgresql.svg" width="22" height="22" loading="lazy" alt="">PostgreSQL</li>
+          <li><img src="media/icons/mongodb.svg" width="22" height="22" loading="lazy" alt="">MongoDB</li>
+          <li><img class="ink" src="media/icons/prisma.svg" width="22" height="22" loading="lazy" alt="">Prisma</li>
+          <li><img src="media/icons/supabase.svg" width="22" height="22" loading="lazy" alt="">Supabase</li>
+          <li>Neon</li>
+        </ul></div>
+        <div class="tool-row"><h3>Development &amp; deployment</h3><ul>
+          <li><img src="media/icons/git.svg" width="22" height="22" loading="lazy" alt="">Git</li>
+          <li><img class="ink" src="media/icons/github.svg" width="22" height="22" loading="lazy" alt="">GitHub</li>
+          <li><img class="ink" src="media/icons/vercel.svg" width="22" height="22" loading="lazy" alt="">Vercel</li>
+          <li><img src="media/icons/postman.svg" width="22" height="22" loading="lazy" alt="">Postman</li>
+          <li>Codex</li>
+          <li>OpenCode</li>
+          <li>Google Antigravity</li>
+          <li><img class="ink" src="media/icons/githubcopilot.svg" width="22" height="22" loading="lazy" alt="">GitHub Copilot</li>
+        </ul></div>
+        <div class="tool-row"><h3>Learning &amp; interests</h3><ul>
+          <li>Artificial intelligence</li>
+          <li>Data science</li>
+          <li>Agentic AI</li>
+          <li>Software engineering</li>
+          <li>Product development</li>
+          <li>Entrepreneurship</li>
+          <li>Video editing and motion</li>
+        </ul></div>
+    </section>
+
     <section class="contact-section" id="contact">
       <div class="contact-banner">
         <div class="contact-left">
-          <h2 class="contact-headline">
-            LET'S CREATE <br>
-            SOMETHING <br>
-            <span class="headline-highlight">EXTRAORDINARY <span class="contact-sparkle">✦</span></span>
-          </h2>
-          <p class="contact-subtext">
-            I’m a first-year Computer Science &amp; AI student eager to connect, collaborate on projects, and explore internship and learning opportunities.
-          </p>
+          <h2 class="contact-headline">Get in touch</h2>
+          <p class="contact-subtext">Have an internship, freelance project or collaboration in mind? Tell me what you’re working on.</p>
           <div class="contact-action-row">
             <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer" class="btn-primary btn-cta">
-              <span class="social-in-badge dark">in</span>
+              <img width="18" height="18" src="media/icons/linkedin.svg" alt="" class="ink">
               <span>CONNECT ON LINKEDIN</span>
               <span class="btn-arrow-diag">↗</span>
             </a>
@@ -747,12 +323,12 @@
           </div>
 
           <!-- Contact Form (stores to inbox at /admin.html) -->
-          <form class="contact-form" id="contact-form" novalidate>
+          <form class="contact-form" id="contact-form" method="post" action="/api/contact" novalidate>
             <div class="contact-row">
               <div class="contact-field">
                 <label class="contact-label" for="cf-name">Name</label>
                 <input class="contact-input" id="cf-name" name="name" type="text"
-                       autocomplete="name" maxlength="80" required>
+                       autocomplete="name" minlength="2" maxlength="80" required>
               </div>
               <div class="contact-field">
                 <label class="contact-label" for="cf-email">Email</label>
@@ -767,7 +343,7 @@
             <div class="contact-field">
               <label class="contact-label" for="cf-message">Message</label>
               <textarea class="contact-input contact-textarea" id="cf-message" name="message"
-                        rows="5" maxlength="2000" required></textarea>
+                        rows="5" minlength="10" maxlength="2000" required></textarea>
             </div>
             <!-- Honeypot: hidden from people, irresistible to bots -->
             <div class="contact-trap" aria-hidden="true">
@@ -785,7 +361,7 @@
           <ul class="contact-meta-list">
             <li class="contact-meta-item">
               <div class="meta-icon-box linkedin-accent">
-                <span class="linkedin-symbol">in</span>
+                <img width="18" height="18" src="media/icons/linkedin.svg" alt="" class="ink">
               </div>
               <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer" class="meta-value linkedin-link">
                 linkedin.com/in/sainik-ghosh
@@ -819,7 +395,7 @@
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
               </div>
-              <span class="meta-value">Pune, Maharashtra, India &bull; Global Remote</span>
+              <span class="meta-value">Pune, Maharashtra, India &bull; Available remotely</span>
             </li>
           </ul>
         </div>
@@ -830,7 +406,7 @@
     <footer class="site-footer">
       <div class="footer-container">
         <p class="footer-copy">&copy; 2026 Sainik Ghosh &bull; B.Tech Computer Science &amp; AI</p>
-        
+
         <div class="footer-connect">
           <span class="connect-label">LET'S CONNECT</span>
           <div class="social-links">
