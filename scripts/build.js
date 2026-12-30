@@ -16,7 +16,7 @@ function size(file) {
 const logo = p => p.logo ? `<img class="mark ${p.logo}" src="${image(p.logo)}" alt="" width="32" height="32">` : '<span class="mini-sg" aria-hidden="true">SG</span>';
 const tags = p => `<span class="tags">${p.tags.map(esc).join(' &nbsp;·&nbsp; ')}</span>`;
 const person = {'@type':'Person','@id':origin+'/#person',name:'Sainik Ghosh',url:origin+'/',
-  sameAs:['https://github.com/sainikghosh-git','https://www.linkedin.com/in/sainik-ghosh','https://leetcode.com/u/sainikghosh123/','https://www.instagram.com/thatfictionguy/','https://www.youtube.com/@thedetour-123']};
+  sameAs:['https://github.com/sainikghosh-git','https://www.linkedin.com/in/sainik-ghosh','https://leetcode.com/u/sainikghosh123/','https://www.instagram.com/thatfictionguy/','https://www.youtube.com/@Thatfictionguy-v8v']};
 const schema = p => ({'@type':'CreativeWork',name:p.name,description:p.summary,url:origin+route(p),image:origin+image(p.images[0][0]),creator:{'@id':person['@id']}});
 const structured = list => JSON.stringify({'@context':'https://schema.org','@graph':[person,...list.map(schema)]},null,2).replaceAll('<','\\u003c');
 let home = fs.readFileSync('index.html','utf8');
