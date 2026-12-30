@@ -132,8 +132,12 @@
 
   let offset = 0, extent, heroHeight, stops, pills, active = -1, previousTime = 0;
   let layoutDirty = true, scrollDirty = true;
-  function highlight(index) {
-    const pill = pills[index];
+  let preview = -1, destination = -1;
+  function highlight() {
+    const index = preview >= 0 ? preview : destination >= 0 ? destination : active;
+    const pill = pills?.[index];
+    links.forEach((link,i) => link.classList.toggle('lit', i === index));
+    list.classList.toggle('gliding', !!pill && list.classList.contains('has-current'));
     list.classList.toggle('has-current', !!pill);
     if (!pill) return;
     list.style.setProperty('--pill-x', pill.x + 'px');
@@ -154,7 +158,7 @@
     pills = [...list.children].map(item => ({
       x: item.offsetLeft, y: item.offsetTop + item.offsetHeight / 2, width: item.offsetWidth
     }));
-    highlight(active);
+    highlight();
     if (w !== canvas.width || h !== canvas.height || shift !== offset) {
       canvas.width = w;
       canvas.height = h;
@@ -171,11 +175,12 @@
     if (shade.style.opacity !== opacity) shade.style.opacity = opacity;
     const next = target >= 0.995 ? stops.length - 1 :
       stops.reduce((a,stop,i) => y >= stop ? i : a, -1);
+    if (next === destination) destination = -1;
     if (next !== active) {
       links[active]?.removeAttribute('aria-current');
       links[next]?.setAttribute('aria-current', 'location');
       active = next;
-      highlight(active);
+      highlight();
     }
     scrollDirty = false;
   }
@@ -200,6 +205,10 @@
   }
 
   function onScroll() {
+    if (preview !== -1) {
+      preview = -1;
+      highlight();
+    }
     scrollDirty = true;
     schedule();
   }
@@ -251,8 +260,34 @@
   toggle.addEventListener('click', () => menu(!nav.classList.contains('is-open')));
   nav.querySelector('.nav-backdrop').addEventListener('click', () => menu(false, true));
   mobile.addEventListener('change', () => menu(false));
-  links.forEach(a => a.addEventListener('click', e => {
-    if (!mobile.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  // Keep the pill on the chosen link while native scrolling crosses other sections.
+  function settleNavigation() {
+    if (destination === -1) return;
+    destination = -1;
+    highlight();
+  }
+  for (const event of ['wheel', 'pointerdown', 'keydown']) {
+    window.addEventListener(event, settleNavigation, { passive:true });
+  }
+  function showPreview(index) {
+    preview = index;
+    highlight();
+  }
+  list.addEventListener('pointerleave', () => showPreview(-1));
+  list.addEventListener('focusout', () => showPreview(-1));
+  links.forEach((a,i) => {
+    a.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') showPreview(i);
+    });
+    a.addEventListener('focus', () => {
+      if (a.matches(':focus-visible')) showPreview(i);
+    });
+  });
+  links.forEach((a,i) => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    destination = active === i ? -1 : i;
+    showPreview(-1);
+    if (!mobile.matches) return;
     menu(false);
     const section = document.querySelector(a.hash);
     section.tabIndex = -1;

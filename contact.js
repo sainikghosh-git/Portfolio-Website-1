@@ -21,18 +21,9 @@
   }
 
   function clearFieldErrors() {
-    ['name', 'email', 'service', 'budget', 'timeline', 'message'].forEach((n) => {
+    ['name', 'email', 'subject', 'message'].forEach((n) => {
       const el = fieldError(n);
       if (el) el.removeAttribute('aria-invalid');
-    });
-  }
-
-  const service = form.elements.service;
-  for (const quote of document.querySelectorAll('[data-service]')) {
-    quote.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      service.value = quote.dataset.service;
-      service.removeAttribute('aria-invalid');
     });
   }
 
@@ -47,9 +38,7 @@
     const payload = {
       name: form.elements.name.value,
       email: form.elements.email.value,
-      service: service.value,
-      budget: form.elements.budget.value,
-      timeline: form.elements.timeline.value,
+      subject: form.elements.subject.value,
       message: form.elements.message.value,
       website: form.elements.website.value,
     };

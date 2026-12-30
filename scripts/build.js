@@ -43,9 +43,8 @@ insert('cards',projects.map(p=>`        <article class="work-card product" style
 insert('services',services.filter(([,copy])=>copy).map(([label,copy])=>`        <article class="offer">
           <h3>${esc(label)}</h3>
           <p>${esc(copy)}</p>
-          <a href="#contact" data-service="${esc(label)}" aria-label="Request a quote for ${esc(label)}">Request a quote ↗</a>
+          <a href="#contact" aria-label="Get in touch about ${esc(label)}">Get in touch ↗</a>
         </article>`).join('\n'));
-insert('options',services.map(([label])=>'                <option>'+esc(label)+'</option>').join('\n'));
 home=home.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,()=>'<script type="application/ld+json">\n'+structured(projects)+'\n  </script>');
 fs.writeFileSync('index.html',home);
 assert.equal(new Set(projects.map(route)).size,projects.length);

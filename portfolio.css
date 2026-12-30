@@ -56,15 +56,34 @@ a { color:inherit; }
 }
 .offer a, .tool-note a, .study-nav > a:hover:not(.btn-talk) { color:var(--accent); }
 .hero-description { color:#ceced5; }
-.nav-list { position:relative; }
+.nav-list { position:relative; --pill-pad:16px; }
 .nav-list::before {
-  content:""; position:absolute; left:-8px; top:-17px; height:34px;
-  width:calc(var(--pill-width,0px) + 16px); border-radius:999px; pointer-events:none;
-  transform:translate(var(--pill-x,0px),var(--pill-y,0px)); opacity:0;
-  background:#00d2ff0d; box-shadow:inset 0 0 0 1px #00d2ff30;
-  transition:transform .32s var(--ease-smooth),width .32s var(--ease-smooth),opacity .16s ease;
+  content:""; position:absolute; left:calc(-1 * var(--pill-pad)); top:-19px; height:38px;
+  width:calc(var(--pill-width,0px) + 2 * var(--pill-pad)); border-radius:999px; pointer-events:none;
+  transform:translate3d(var(--pill-x,0px),var(--pill-y,0px),0);
+  background:
+    linear-gradient(90deg,transparent,#88eaff,transparent) center bottom / 44% 1px no-repeat,
+    radial-gradient(ellipse at 50% 125%,#40d8ff30,transparent 60%),
+    linear-gradient(180deg,#ffffff14,#ffffff08);
+  box-shadow:inset 0 1px 0 #ffffff24,inset 0 0 0 1px #ffffff0f,0 4px 14px #0002;
+  opacity:0; transition:opacity .18s ease;
 }
 .nav-list.has-current::before { opacity:1; }
+.nav-list.gliding::before {
+  transition:transform .36s cubic-bezier(.22,1,.36,1),width .36s cubic-bezier(.22,1,.36,1),opacity .18s ease;
+}
+.nav-list .nav-link[aria-current] { color:var(--text-secondary); }
+.nav-list .nav-link.lit, .nav-list .nav-link:focus-visible { color:white; }
+@media(min-width:769px) and (max-width:1120px) {
+  .nav-list { --pill-pad:9px; gap:22px; }
+}
+@media(max-width:768px) {
+  .nav-list { --pill-pad:9px; }
+  .nav-list .nav-link { border-bottom:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav-list::before, .nav-list.gliding::before { transition:none; }
+}
 .section-kicker { font:500 .8rem var(--font-mono); letter-spacing:.14em; color:var(--accent); display:block; margin-bottom:8px; }
 #work, #services, #about, #skills, #process, #contact { padding-block:clamp(44px,5vw,78px); }
 #project-list { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:22px; }
@@ -143,7 +162,6 @@ a { color:inherit; }
 .tool-note { margin-top:14px; color:#bfbdca; }
 .step-desc { font-size:.95rem; }
 #contact .contact-input { font-family:inherit; color-scheme:dark; }
-.contact-input option { background:#17161c; }
 #contact .contact-label { line-height:1.5; letter-spacing:.06em; }
 #contact .contact-submit-row { flex-wrap:wrap; }
 #contact .contact-status { min-height:1.5em; }
