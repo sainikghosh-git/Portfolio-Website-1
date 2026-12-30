@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InvoiceSide | Business software | Sainik Ghosh</title>
+  <meta name="description" content="Create a branded invoice, save drafts and export a finished PDF.">
+  <link rel="canonical" href="https://portfolio-website-1-sainikghosh.vercel.app/projects/invoiceside">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="InvoiceSide | Business software | Sainik Ghosh">
+  <meta property="og:description" content="Create a branded invoice, save drafts and export a finished PDF.">
+  <meta property="og:url" content="https://portfolio-website-1-sainikghosh.vercel.app/projects/invoiceside">
+  <meta property="og:image" content="https://portfolio-website-1-sainikghosh.vercel.app/media/projects/invoiceside.webp">
+  <meta property="og:image:alt" content="The invoice preview on the InvoiceSide homepage.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person",
+      "name": "Sainik Ghosh",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/",
+      "sameAs": [
+        "https://github.com/sainikghosh-git",
+        "https://www.linkedin.com/in/sainik-ghosh",
+        "https://leetcode.com/u/sainikghosh123/",
+        "https://www.instagram.com/thatfictionguy/",
+        "https://www.youtube.com/@thedetour-123"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "InvoiceSide",
+      "description": "Create a branded invoice, save drafts and export a finished PDF.",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/projects/invoiceside",
+      "image": "https://portfolio-website-1-sainikghosh.vercel.app/media/projects/invoiceside.webp",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      }
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e0d11'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23f5f5f7' text-anchor='middle'>SG</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portfolio.css">
+  <script defer src="/case.js"></script>
+</head>
+<body class="study" style="--accent:#90b4ff;--shot:shot-invoiceside">
+  <a class="skip" href="#study">Skip to case study</a>
+  <header class="study-nav">
+    <a class="brand-logo" href="/" aria-label="Sainik Ghosh home"><span class="logo-mark">SG</span></a>
+    <a href="/#work" data-back>← Projects</a>
+    <a class="btn-talk" href="/#contact">Hire Me ↗</a>
+  </header>
+  <main id="study">
+    <div class="intro">
+      <div>
+        <div class="product-line"><img class="mark invoiceicon" src="/media/projects/invoiceicon.webp" alt="" width="32" height="32"><span class="type">Business software · <strong>Working build</strong></span></div>
+        <h1>InvoiceSide</h1>
+        <p class="deck">Keep an invoice intact after it leaves the draft folder.</p>
+        <span class="tags">Next.js &nbsp;·&nbsp; MongoDB &nbsp;·&nbsp; PDFKit</span>
+        <div class="destinations"><a href="https://github.com/sainikghosh-git/InvoiceSide" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+      <figure class="lead-shot"><a href="/media/projects/invoiceside.webp" data-photo aria-label="Enlarge image, The invoice preview on the InvoiceSide homepage."><img src="/media/projects/invoiceside.webp" alt="The invoice preview on the InvoiceSide homepage." width="1440" height="829" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>The invoice preview on the InvoiceSide homepage.</figcaption></figure>
+    </div>
+    <div class="two">
+      <section><h2>The problem</h2><p>Freelancers often reuse the last invoice as a template. A changed address or invoice number can easily carry over to the wrong document.</p></section>
+      <section><h2>The approach</h2><p>InvoiceSide keeps reusable client and business details separate from the published record. A draft can change as the scope changes.</p></section>
+    </div>
+    <section class="walk">
+      <div>
+        <h2>From draft to PDF</h2>
+        <ol><li><h3>Prepare</h3><p>Sign in, save a business profile, choose a client and add items to a draft.</p></li>
+        <li><h3>Preview</h3><p>Select a template, review totals and add a signature.</p></li>
+        <li><h3>Publish</h3><p>Assign an invoice number, preserve the final details and download a PDF. Archive or recover documents from the dashboard.</p></li></ol>
+      </div>
+      <div class="gallery"><figure class="detail"><a href="/media/projects/invoice.webp" data-photo aria-label="Enlarge image, The Classic template separates business details, line items and the amount due."><img src="/media/projects/invoice.webp" alt="The Classic template separates business details, line items and the amount due." width="788" height="1115" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The Classic template separates business details, line items and the amount due.</figcaption></figure></div>
+    </section>
+    <section class="technical"><h2>Technical design</h2><p>Next.js handles editing. Express validates requests and access tokens. A MongoDB transaction groups numbering, quota checks and the publication snapshot. PDFKit generates selectable text on the server.</p>
+      <ol class="flow"><li>Draft</li><li>Publish transaction</li><li>Saved snapshot</li><li>PDF export</li></ol>
+    </section>
+    <div class="two">
+      <section><h2>My contribution</h2><p>I worked on the editor, template previews and the steps between saving a draft and exporting an invoice, with AI-assisted development.</p></section>
+      <section><h2>A design decision</h2><p>A published invoice needs to keep its original details even if a client changes address. A snapshot uses more storage but preserves the document as issued.</p></section>
+      <section><h2>What I learned</h2><p>I learned why saving a draft and publishing a record need different rules. I’m developing my ability to reason about simultaneous edits and transaction failures.</p></section>
+      <section><h2>Status and next steps</h2><p>The repository documents the editor, API and PDF renderer. No public demo is linked. Long invoices and page breaks are useful next checks across templates.</p></section>
+    </div>
+    <a class="enquire" href="/#contact">Discuss a project <span>↗</span></a>
+    <nav class="neighbours" aria-label="Case studies">
+      <a href="/projects/unispent"><small>← Previous</small>UniSpent</a>
+      <a href="/projects/one-hand"><small>Next →</small>One Hand</a>
+    </nav>
+  </main>
+  <dialog aria-label="Project screenshots">
+    <form method="dialog"><button aria-label="Close image">Close ×</button></form>
+    <img alt="">
+    <div class="controls"><button data-step="-1" aria-label="Previous image">←</button><p aria-live="polite"></p><button data-step="1" aria-label="Next image">→</button></div>
+  </dialog>
+</body>
+</html>

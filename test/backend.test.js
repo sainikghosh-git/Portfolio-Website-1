@@ -233,3 +233,14 @@ test('clientIp: reads x-forwarded-for, then x-real-ip, then unknown', () => {
   assert.strictEqual(clientIp({ headers: {} }), 'unknown');
   assert.strictEqual(clientIp({}), 'unknown');
 });
+test('enquiries preserve the message and fit the existing inbox subject', () => {
+  const body = { name:'Test', email:'test@example.org', service:'Product or MVP development',
+    budget:'₹10,000–₹20,000', timeline:'Next month', message:'m'.repeat(2000) };
+  const result = validateContact(body);
+  assert.ok(result.valid);
+  assert.strictEqual(result.values.subject, 'Product or MVP development · ₹10,000–₹20,000 · Next month');
+  assert.strictEqual(result.values.message, body.message);
+  for (const invalid of [{service:''}, {service:'Unknown'}, {budget:'Unknown'}, {timeline:'a'.repeat(46)}]) {
+    assert.ok(!validateContact({...body, ...invalid}).valid);
+  }
+});

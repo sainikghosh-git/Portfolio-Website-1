@@ -21,9 +21,18 @@
   }
 
   function clearFieldErrors() {
-    ['name', 'email', 'message'].forEach((n) => {
+    ['name', 'email', 'service', 'budget', 'timeline', 'message'].forEach((n) => {
       const el = fieldError(n);
       if (el) el.removeAttribute('aria-invalid');
+    });
+  }
+
+  const service = form.elements.service;
+  for (const quote of document.querySelectorAll('[data-service]')) {
+    quote.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      service.value = quote.dataset.service;
+      service.removeAttribute('aria-invalid');
     });
   }
 
@@ -38,7 +47,9 @@
     const payload = {
       name: form.elements.name.value,
       email: form.elements.email.value,
-      subject: form.elements.subject.value,
+      service: service.value,
+      budget: form.elements.budget.value,
+      timeline: form.elements.timeline.value,
       message: form.elements.message.value,
       website: form.elements.website.value,
     };
@@ -62,7 +73,7 @@
         // non-JSON error body
       }
 
-      if (!res.ok) {
+      if (!res.ok || !data.ok) {
         if (data.fields) {
           Object.entries(data.fields).forEach(([field, _msg]) => {
             const el = fieldError(field);

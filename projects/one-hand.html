@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Hand | Accessibility | Sainik Ghosh</title>
+  <meta name="description" content="Reach links, scroll a page and switch tabs from a movable Chrome dock.">
+  <link rel="canonical" href="https://portfolio-website-1-sainikghosh.vercel.app/projects/one-hand">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Hand | Accessibility | Sainik Ghosh">
+  <meta property="og:description" content="Reach links, scroll a page and switch tabs from a movable Chrome dock.">
+  <meta property="og:url" content="https://portfolio-website-1-sainikghosh.vercel.app/projects/one-hand">
+  <meta property="og:image" content="https://portfolio-website-1-sainikghosh.vercel.app/media/projects/onehand.webp">
+  <meta property="og:image:alt" content="Smart Reach lists four controls from a local trail guide.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person",
+      "name": "Sainik Ghosh",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/",
+      "sameAs": [
+        "https://github.com/sainikghosh-git",
+        "https://www.linkedin.com/in/sainik-ghosh",
+        "https://leetcode.com/u/sainikghosh123/",
+        "https://www.instagram.com/thatfictionguy/",
+        "https://www.youtube.com/@thedetour-123"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "One Hand",
+      "description": "Reach links, scroll a page and switch tabs from a movable Chrome dock.",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/projects/one-hand",
+      "image": "https://portfolio-website-1-sainikghosh.vercel.app/media/projects/onehand.webp",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      }
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e0d11'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23f5f5f7' text-anchor='middle'>SG</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portfolio.css">
+  <script defer src="/case.js"></script>
+</head>
+<body class="study" style="--accent:#86ddc8;--shot:shot-one-hand">
+  <a class="skip" href="#study">Skip to case study</a>
+  <header class="study-nav">
+    <a class="brand-logo" href="/" aria-label="Sainik Ghosh home"><span class="logo-mark">SG</span></a>
+    <a href="/#work" data-back>← Projects</a>
+    <a class="btn-talk" href="/#contact">Hire Me ↗</a>
+  </header>
+  <main id="study">
+    <div class="intro">
+      <div>
+        <div class="product-line"><img class="mark oneicon" src="/media/projects/oneicon.webp" alt="" width="32" height="32"><span class="type">Accessibility · <strong>Prototype 0.9.1</strong></span></div>
+        <h1>One Hand</h1>
+        <p class="deck">Bring browser controls to the side within reach.</p>
+        <span class="tags">Manifest V3 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; React</span>
+        <div class="destinations"></div>
+      </div>
+      <figure class="lead-shot"><a href="/media/projects/onehand.webp" data-photo aria-label="Enlarge image, Smart Reach lists four controls from a local trail guide."><img src="/media/projects/onehand.webp" alt="Smart Reach lists four controls from a local trail guide." width="1280" height="800" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>Smart Reach lists four controls from a local trail guide.</figcaption></figure>
+    </div>
+    <div class="two">
+      <section><h2>The problem</h2><p>A person browsing with one hand may need to cross the entire screen to move from a link to the tab strip and back to the page.</p></section>
+      <section><h2>The approach</h2><p>A dock sits on the preferred side of a supported desktop Chrome page. Smart Reach brings visible actions into a short list and asks the user to confirm the target.</p></section>
+    </div>
+    <section class="walk">
+      <div>
+        <h2>Using the dock</h2>
+        <ol><li><h3>Choose a side</h3><p>Set handedness, input style and control size. A practice page offers five simulated tasks.</p></li>
+        <li><h3>Reach a control</h3><p>Scan, choose a target by code or pointer, then confirm or cancel. Quick Commands also supports keyboard selection.</p></li>
+        <li><h3>Stay oriented</h3><p>Scroll a page or nested area, switch tabs by number and pause the dock when it gets in the way.</p></li></ol>
+      </div>
+      <div class="gallery"><figure class="detail"><a href="/media/projects/dock.webp" data-photo aria-label="Enlarge image, Dock settings let the user choose the side, size and visible controls."><img src="/media/projects/dock.webp" alt="Dock settings let the user choose the side, size and visible controls." width="1280" height="800" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>Dock settings let the user choose the side, size and visible controls.</figcaption></figure></div>
+    </section>
+    <section class="technical"><h2>Technical design</h2><p>WXT packages React and TypeScript as a Manifest V3 extension. A content script mounts the controls. The extension worker checks requests and stores preferences locally. There is no remote account.</p>
+      <ol class="flow"><li>Dock</li><li>Content script</li><li>Extension worker</li><li>Chrome controls</li></ol>
+    </section>
+    <div class="two">
+      <section><h2>My contribution</h2><p>I worked on activation, dock layout and Smart Reach, then reviewed how the prototype behaved after navigation.</p></section>
+      <section><h2>A design decision</h2><p>Manual activation ends when a new document loads. Persistent access is optional and needs browser permission. The dock also has to recover when Chrome restores a cached page.</p></section>
+      <section><h2>What I learned</h2><p>I learned how the lifetime of a page changes extension permissions. A control can stay visible while its permission to act has changed.</p></section>
+      <section><h2>Status and next steps</h2><p>Version 0.9.1 runs locally as an unpacked extension. Its verification report records cached-navigation recovery. Native permission denial still needs manual confirmation. There is no store release.</p></section>
+    </div>
+    <a class="enquire" href="/#contact">Discuss a project <span>↗</span></a>
+    <nav class="neighbours" aria-label="Case studies">
+      <a href="/projects/invoiceside"><small>← Previous</small>InvoiceSide</a>
+      <a href="/projects/disastergrid"><small>Next →</small>DisasterGrid</a>
+    </nav>
+  </main>
+  <dialog aria-label="Project screenshots">
+    <form method="dialog"><button aria-label="Close image">Close ×</button></form>
+    <img alt="">
+    <div class="controls"><button data-step="-1" aria-label="Previous image">←</button><p aria-live="polite"></p><button data-step="1" aria-label="Next image">→</button></div>
+  </dialog>
+</body>
+</html>

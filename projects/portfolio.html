@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Portfolio | Creative frontend | Sainik Ghosh</title>
+  <meta name="description" content="A scroll-controlled portrait and a direct route from case study to enquiry.">
+  <link rel="canonical" href="https://portfolio-website-1-sainikghosh.vercel.app/projects/portfolio">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Interactive Portfolio | Creative frontend | Sainik Ghosh">
+  <meta property="og:description" content="A scroll-controlled portrait and a direct route from case study to enquiry.">
+  <meta property="og:url" content="https://portfolio-website-1-sainikghosh.vercel.app/projects/portfolio">
+  <meta property="og:image" content="https://portfolio-website-1-sainikghosh.vercel.app/media/projects/portfolio.webp">
+  <meta property="og:image:alt" content="The original cinematic homepage before the freelance and case study update.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person",
+      "name": "Sainik Ghosh",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/",
+      "sameAs": [
+        "https://github.com/sainikghosh-git",
+        "https://www.linkedin.com/in/sainik-ghosh",
+        "https://leetcode.com/u/sainikghosh123/",
+        "https://www.instagram.com/thatfictionguy/",
+        "https://www.youtube.com/@thedetour-123"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Interactive Portfolio",
+      "description": "A scroll-controlled portrait and a direct route from case study to enquiry.",
+      "url": "https://portfolio-website-1-sainikghosh.vercel.app/projects/portfolio",
+      "image": "https://portfolio-website-1-sainikghosh.vercel.app/media/projects/portfolio.webp",
+      "creator": {
+        "@id": "https://portfolio-website-1-sainikghosh.vercel.app/#person"
+      }
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e0d11'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23f5f5f7' text-anchor='middle'>SG</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portfolio.css">
+  <script defer src="/case.js"></script>
+</head>
+<body class="study" style="--accent:#5de2ff;--shot:shot-portfolio">
+  <a class="skip" href="#study">Skip to case study</a>
+  <header class="study-nav">
+    <a class="brand-logo" href="/" aria-label="Sainik Ghosh home"><span class="logo-mark">SG</span></a>
+    <a href="/#work" data-back>← Projects</a>
+    <a class="btn-talk" href="/#contact">Hire Me ↗</a>
+  </header>
+  <main id="study">
+    <div class="intro">
+      <div>
+        <div class="product-line"><span class="mini-sg" aria-hidden="true">SG</span><span class="type">Creative frontend · <strong>Live</strong></span></div>
+        <h1>Interactive Portfolio</h1>
+        <p class="deck">A portrait that moves at the reader’s pace.</p>
+        <span class="tags">Canvas 2D &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Supabase</span>
+        <div class="destinations"><a href="/">Open portfolio ↗</a><a href="https://github.com/sainikghosh-git/Portfolio-Website-1" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+      <figure class="lead-shot"><a href="/media/projects/portfolio.webp" data-photo aria-label="Enlarge image, The original cinematic homepage before the freelance and case study update."><img src="/media/projects/portfolio.webp" alt="The original cinematic homepage before the freelance and case study update." width="1440" height="837" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>The original cinematic homepage before the freelance and case study update.</figcaption></figure>
+    </div>
+    <div class="two">
+      <section><h2>The problem</h2><p>The portrait makes the homepage personal, but downloading and holding an entire sequence in memory can get in the way of reading it on a phone.</p></section>
+      <section><h2>The approach</h2><p>The site maps scroll position to 192 frames. A static portrait appears first. The renderer draws the nearest available image while the requested frame is loading.</p></section>
+    </div>
+    <section class="walk">
+      <div>
+        <h2>Inside the renderer</h2>
+        <ol><li><h3>Choose the source</h3><p>The original PNG set totals 95.27 MB. WebP copies total 9.01 MB at desktop size and 3.13 MB at mobile size. These are file sizes, not measured visit traffic.</p></li>
+        <li><h3>Limit decoding</h3><p>A shared queue limits concurrent work. The cache keeps up to 12 mobile or 24 desktop frames and releases distant bitmaps.</p></li>
+        <li><h3>Respect preferences</h3><p>The renderer pauses in hidden tabs and uses a still portrait for reduced motion. Click sounds are opt-in.</p></li></ol>
+      </div>
+      <div class="gallery"><figure class="detail"><a href="/media/projects/enquiry.webp" data-photo aria-label="Enlarge image, The updated enquiry form collects scope, budget and timing."><img src="/media/projects/enquiry.webp" alt="The updated enquiry form collects scope, budget and timing." width="1184" height="842" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The updated enquiry form collects scope, budget and timing.</figcaption></figure></div>
+    </section>
+    <section class="technical"><h2>Technical design</h2><p>Static HTML and CSS carry the content. JavaScript runs Canvas and Web Audio. A Node.js contact endpoint validates enquiries and stores messages in Supabase for the private inbox.</p>
+      <ol class="flow"><li>Scroll position</li><li>Frame queue</li><li>Bitmap cache</li><li>Canvas 2D</li></ol>
+    </section>
+    <div class="two">
+      <section><h2>My contribution</h2><p>I directed the visual refinements, compared the layout with earlier screenshots and used AI assistance to improve the loading engine and contact flow.</p></section>
+      <section><h2>A design decision</h2><p>Keeping the PNG sources makes the compression choices reversible. Delivering smaller mobile files also avoids transferring desktop frames just to shrink them in memory.</p></section>
+      <section><h2>What I learned</h2><p>I learned to separate file size from decoded memory. Compressing an image helps the download, while a bounded cache limits how many decoded frames stay in memory.</p></section>
+      <section><h2>Status and next steps</h2><p>The site is live. Responsive browser checks cover the layout and enquiry flow. Real-device scrolling and data use on slower connections still merit testing.</p></section>
+    </div>
+    <a class="enquire" href="/#contact">Discuss a project <span>↗</span></a>
+    <nav class="neighbours" aria-label="Case studies">
+      <a href="/projects/sunbreak-bay"><small>← Previous</small>Sunbreak Bay</a>
+      <a href="/projects/unispent"><small>Next →</small>UniSpent</a>
+    </nav>
+  </main>
+  <dialog aria-label="Project screenshots">
+    <form method="dialog"><button aria-label="Close image">Close ×</button></form>
+    <img alt="">
+    <div class="controls"><button data-step="-1" aria-label="Previous image">←</button><p aria-live="polite"></p><button data-step="1" aria-label="Next image">→</button></div>
+  </dialog>
+</body>
+</html>

@@ -119,11 +119,9 @@
   function onScroll() {
     const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     target = Math.min(1, Math.max(0, scrollY / extent));
-    stage.style.setProperty('--shade', Math.min(0.24, scrollY / hero.offsetHeight * 0.24));
-    let active = target >= 0.995 ? sections.length - 1 :
+    stage.style.setProperty('--shade', Math.min(0.76, Math.max(0, scrollY / hero.offsetHeight - 0.12)));
+    const active = target >= 0.995 ? sections.length - 1 :
       sections.reduce((a,s,i) => s.getBoundingClientRect().top <= innerHeight * 0.35 ? i : a, -1);
-    // The two toolkit links share a row on desktop.
-    if (active === 3 && innerWidth > 1080 && location.hash !== '#skills') active = 2;
     links.forEach((a,i) => {
       if (i === active) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -161,7 +159,7 @@
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('load', onScroll);
   window.addEventListener('hashchange', onScroll);
-  document.addEventListener('toggle', onScroll, true);
+  window.addEventListener('pageshow', onScroll);
   resizeCanvas();
 
   // Native anchors keep fragments, modifier clicks and browser history intact.
@@ -203,7 +201,7 @@
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll('.work-card, .about-card, .process-step, .contact-banner')
+    document.querySelectorAll('.work-card, .offer, .about-card, .process-step, .contact-banner')
       .forEach(el => observer.observe(el));
   }
 
@@ -226,8 +224,8 @@
   }
 
   const sound = document.querySelector('#sound');
-  let muted = false, playing;
-  try { muted = localStorage.getItem('sg-muted') === 'true'; } catch {}
+  let muted = true, playing;
+  try { muted = localStorage.getItem('sg-muted') !== 'false'; } catch {}
   sound.hidden = !AudioContextClass;
   sound.setAttribute('aria-pressed', String(muted));
   sound.addEventListener('click', () => {

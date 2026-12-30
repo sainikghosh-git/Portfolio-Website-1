@@ -6,6 +6,9 @@
 
 // Deliberately generous but bounded. Long enough for a real message, short
 // enough that nobody is writing an essay into a contact box.
+const services = require('../../scripts/services.js').map(([label]) => label);
+const budgets = ['Under ₹2,000', '₹2,000–₹5,000', '₹5,000–₹10,000', '₹10,000–₹20,000', '₹20,000+', 'Not sure yet'];
+
 const LIMITS = {
   name: 80,
   email: 254, // RFC 5321 max
@@ -47,7 +50,18 @@ function validateContact(payload) {
           .slice(0, LIMITS.message)
       : '';
 
-  const subject = clean(payload && payload.subject, LIMITS.subject);
+  // Keep existing message records and older subject-only clients compatible.
+  let subject = clean(payload && payload.subject, LIMITS.subject);
+  if (payload && typeof payload === 'object' &&
+      ['service', 'budget', 'timeline'].some(key => Object.hasOwn(payload, key))) {
+    const { service, budget = '', timeline = '' } = payload;
+    if (!services.includes(service)) errors.service = 'Choose a service.';
+    if (budget !== '' && !budgets.includes(budget)) errors.budget = 'Choose a listed budget.';
+    if (typeof timeline !== 'string' || timeline.length > 45) errors.timeline = 'Use up to 45 characters for the timeline.';
+    if (!Object.keys(errors).length) {
+      subject = [service, budget, clean(timeline, 45)].filter(Boolean).join(' · ');
+    }
+  }
 
   // Honeypot: real people never see this field, bots fill everything in.
   const trap = clean(payload && payload.website, 100);

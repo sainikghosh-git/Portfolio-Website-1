@@ -185,7 +185,7 @@ function buildCookie() {
 
 // ---- static files ----
 const PUBLIC_FILES = new Set([
-  '/index.html', '/admin.html', '/style.css', '/app.js', '/admin.js',
+  '/portfolio.css', '/case.js', '/index.html', '/admin.html', '/style.css', '/app.js', '/admin.js',
   '/robots.txt', '/sitemap.xml', '/contact.js', '/port1.jpg', '/google54e2507a54b9aa41.html',
 ]);
 
@@ -199,7 +199,11 @@ for (let i = 1; i <= 192; i++) {
   PUBLIC_FILES.add('/media/small/' + i + '.webp');
 }
 
+const routes = new Set(require('./scripts/projects.js').map(({ slug }) => '/projects/' + slug));
+for (const route of routes) PUBLIC_FILES.add(route + '.html');
+
 function serveStatic(req, res, pathname) {
+  if (routes.has(pathname)) pathname += '.html';
   if (pathname === '/') pathname = '/index.html';
   if (pathname === '/admin') pathname = '/admin.html';
   const frame = /^\/video_frames_png\/frame_(\d{6})\.png$/.exec(pathname);
