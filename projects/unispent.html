@@ -62,7 +62,7 @@
         <h1>UniSpent</h1>
         <p class="deck">How much can I spend before my next allowance?</p>
         <span class="tags">Next.js &nbsp;·&nbsp; Express &nbsp;·&nbsp; PostgreSQL</span>
-        <div class="destinations"><a href="https://unispent-staging-git-staging-shoorveer.vercel.app/" target="_blank" rel="noopener noreferrer">Staging preview ↗</a><a href="https://github.com/sainikghosh-git/UniSpent" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div class="destinations"><a href="https://unispent-staging-git-staging-shoorveer.vercel.app/" aria-label="Staging preview · UniSpent" target="_blank" rel="noopener noreferrer">Staging preview <span aria-hidden="true">↗</span></a><a href="https://github.com/sainikghosh-git/UniSpent" aria-label="GitHub · UniSpent" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="21" height="21" alt="">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="lead-shot"><a href="/media/projects/unispent.webp" data-photo aria-label="Enlarge image, The landing page puts today’s spending allowance beside the wallet."><img src="/media/projects/unispent.webp" alt="The landing page puts today’s spending allowance beside the wallet." width="1440" height="825" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>The landing page puts today’s spending allowance beside the wallet.</figcaption></figure>
     </div>
@@ -77,7 +77,7 @@
         <li><h3>Check the receipt</h3><p>Scan a receipt in the browser and review the extracted details before saving.</p></li>
         <li><h3>Settle the split</h3><p>Divide shared expenses equally, by amount or by percentage. A split records an obligation. The app never transfers funds.</p></li></ol>
       </div>
-      <div class="gallery"><figure class="detail"><a href="/media/projects/money.webp" data-photo aria-label="Enlarge image, A sample campus budget with daily spending and category totals."><img src="/media/projects/money.webp" alt="A sample campus budget with daily spending and category totals." width="1280" height="1043" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>A sample campus budget with daily spending and category totals.</figcaption></figure></div>
+      <div class="gallery" id="screens"><figure class="detail"><a href="/media/projects/money.webp" data-photo aria-label="Enlarge image, A sample campus budget with daily spending and category totals."><img src="/media/projects/money.webp" alt="A sample campus budget with daily spending and category totals." width="1280" height="1043" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>A sample campus budget with daily spending and category totals.</figcaption></figure></div>
     </section>
     <section class="technical"><h2>Technical design</h2><p>The Next.js interface calls an Express API. Neon Auth identifies the account. Prisma writes ledger entries to PostgreSQL, and Tesseract.js reads receipts locally.</p>
       <ol class="flow"><li>Wallet entry</li><li>Express API</li><li>Double-entry ledger</li><li>Budget forecast</li></ol>

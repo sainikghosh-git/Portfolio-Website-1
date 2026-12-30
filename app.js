@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const canvas = document.querySelector('#sequence-canvas');
-  const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  const ctx = canvas.getContext('2d', { alpha: false });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = innerWidth < 900 || navigator.deviceMemory <= 2;
   const folder = compact ? 'small' : 'wide';
@@ -10,12 +10,15 @@
   const limit = compact ? 3 : 5;
   const last = 191;
   const cache = new Map();
+  // Reuse compressed WebPs on reverse scroll without retaining 192 decoded images.
+  const files = new Map();
   const pending = new Set();
   const failed = new Set();
   const timeline = document.querySelector('#timeline-progress');
   const prompt = document.querySelector('#scroll-prompt');
   const hero = document.querySelector('#hero');
   const stage = document.querySelector('#stage');
+  const shade = stage.querySelector('.stage-shade');
   const nav = document.querySelector('#main-nav');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(a => document.querySelector(a.hash));
@@ -28,14 +31,17 @@
     if (!raf && !document.hidden) raf = requestAnimationFrame(tick);
   }
 
-  // Reprioritize the window on a scroll jump. Retain the closest decoded frames.
+  // Give the visible pair priority, then look ahead in the direction of travel.
   function prioritize(index) {
     if (index === center) return;
     direction = index > center ? 1 : -1;
     center = index;
-    queue = [index];
-    for (let i = 1; i < capacity / 2; i++) {
-      queue.push(index + i * direction, index - i * direction);
+    queue = [index, index + direction, index - direction];
+    const ahead = Math.round(target * last);
+    if (Math.abs(ahead - index) > 2 && !files.has(ahead)) queue.push(ahead);
+    for (let i = 2; i <= capacity / 2; i++) {
+      queue.push(index + i * direction);
+      if (i <= capacity / 4) queue.push(index - i * direction);
     }
     queue = queue.filter(i => i >= 0 && i <= last);
     pump();
@@ -55,9 +61,16 @@
       const url = 'media/' + folder + '/' + (i + 1) + '.webp';
       let image;
       if (window.createImageBitmap) {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('Frame unavailable');
-        image = await createImageBitmap(await response.blob());
+        if (!files.has(i)) {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error('Frame unavailable');
+          const file = await response.blob();
+          if (motion.matches) return;
+          files.set(i, file);
+        }
+        // A fast jump may have moved the playhead while the request was in flight.
+        if (Math.abs(i - center) > capacity / 2 || document.hidden) return;
+        image = await createImageBitmap(files.get(i));
       } else {
         image = new Image();
         image.src = url;
@@ -74,7 +87,7 @@
         cache.get(far).close?.();
         cache.delete(far);
       }
-      schedule();
+      if (Math.abs(i - progress * last) <= 1 || !cache.has(center)) schedule();
     } catch {
       failed.add(i);
     } finally {
@@ -83,65 +96,109 @@
     }
   }
 
-  function drawFrame(index) {
-    let nearest = -1;
-    for (const i of cache.keys()) {
-      if (nearest < 0 || Math.abs(i-index) < Math.abs(nearest-index)) nearest = i;
-    }
-    if (nearest < 0 || nearest === painted) return;
-    const img = cache.get(nearest);
+  function paint(img) {
     const cw = canvas.width, ch = canvas.height;
     const scale = Math.max(cw / img.width, ch / img.height);
     const w = img.width * scale, h = img.height * scale;
-    const x = (cw - w) / 2 + (innerWidth >= 1024 ? cw * 0.14 : 0);
-    // Extend the dark edge under the copy without moving or stretching the portrait.
+    const x = (cw - w) / 2 + offset;
+    // Extend the dark left edge under the copy.
     if (x > 0) ctx.drawImage(img, 0, 0, 1, img.height, 0, (ch-h)/2, Math.ceil(x), h);
     ctx.drawImage(img, x, (ch-h)/2, w, h);
-    canvas.style.visibility = 'visible';
-    painted = nearest;
   }
 
-  function tick() {
+  function drawFrame(position) {
+    if (!cache.size) return;
+    const low = Math.floor(position), high = low + 1;
+    // Blend only consecutive frames. Never dissolve between distant poses.
+    if (!cache.has(low) || !cache.has(high)) {
+      let nearest = -1;
+      for (const i of cache.keys()) {
+        if (nearest < 0 || Math.abs(i-position) < Math.abs(nearest-position)) nearest = i;
+      }
+      if (painted >= 0 && Math.abs(painted-position) <= Math.abs(nearest-position)) return;
+      position = nearest;
+    }
+    if (painted === position) return;
+    paint(cache.get(Math.floor(position)));
+    if (!Number.isInteger(position)) {
+      ctx.globalAlpha = position - low;
+      paint(cache.get(high));
+      ctx.globalAlpha = 1;
+    }
+    if (painted < 0) canvas.style.visibility = 'visible';
+    painted = position;
+  }
+
+  let offset = 0, extent, heroHeight, stops, active = -1, previousTime = 0;
+  let layoutDirty = true, scrollDirty = true;
+  function measure() {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    // Cap the backing store at source resolution, including on Retina displays.
+    const scale = Math.min(devicePixelRatio || 1, (compact ? 720 : 1280) / width,
+      (compact ? 405 : 720) / height);
+    const w = Math.round(width * scale), h = Math.round(height * scale);
+    const shift = innerWidth >= 1024 ? w * 0.14 : 0;
+    extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    heroHeight = hero.offsetHeight;
+    stops = sections.map(section => section.getBoundingClientRect().top + scrollY - innerHeight * 0.35);
+    if (w !== canvas.width || h !== canvas.height || shift !== offset) {
+      canvas.width = w;
+      canvas.height = h;
+      offset = shift;
+      painted = -1;
+    }
+    layoutDirty = false;
+  }
+
+  function updateScroll() {
+    const y = scrollY;
+    target = Math.min(1, Math.max(0, y / extent));
+    const opacity = String(Math.min(0.76, Math.max(0, y / heroHeight - 0.12)));
+    if (shade.style.opacity !== opacity) shade.style.opacity = opacity;
+    const next = target >= 0.995 ? stops.length - 1 :
+      stops.reduce((a,stop,i) => y >= stop ? i : a, -1);
+    if (next !== active) {
+      links[active]?.removeAttribute('aria-current');
+      links[next]?.setAttribute('aria-current', 'location');
+      active = next;
+    }
+    scrollDirty = false;
+  }
+
+  function tick(time) {
     raf = 0;
+    if (layoutDirty) measure();
+    if (scrollDirty) updateScroll();
+    const dt = previousTime ? Math.min(time - previousTime, 50) : 16;
     const diff = target - progress;
     progress = motion.matches || Math.abs(diff) < 0.0001
-      ? target : progress + diff * (compact ? 0.16 : 0.11);
-    timeline.style.width = progress * 100 + '%';
+      ? target : progress + diff * (1 - Math.exp(-dt / (compact ? 75 : 95)));
+    timeline.style.transform = 'scaleX(' + progress + ')';
     prompt.classList.toggle('is-hidden', progress > 0.015);
     if (ctx && !motion.matches) {
-      const index = Math.round(progress * last);
-      prioritize(index);
-      drawFrame(index);
+      const position = Math.round(progress * last * 32) / 32;
+      prioritize(Math.round(position));
+      drawFrame(position);
     }
+    previousTime = progress === target ? 0 : time;
     if (progress !== target) schedule();
   }
 
   function onScroll() {
-    const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    target = Math.min(1, Math.max(0, scrollY / extent));
-    stage.style.setProperty('--shade', Math.min(0.76, Math.max(0, scrollY / hero.offsetHeight - 0.12)));
-    const active = target >= 0.995 ? sections.length - 1 :
-      sections.reduce((a,s,i) => s.getBoundingClientRect().top <= innerHeight * 0.35 ? i : a, -1);
-    links.forEach((a,i) => {
-      if (i === active) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
+    scrollDirty = true;
     schedule();
   }
-
   function resizeCanvas() {
-    const dpr = Math.min(devicePixelRatio || 1, compact ? 1 : 2);
-    canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
-    painted = -1;
-    canvas.style.visibility = 'hidden';
+    layoutDirty = true;
     onScroll();
   }
   motion.addEventListener('change', () => {
     if (motion.matches) {
       for (const img of cache.values()) img.close?.();
       cache.clear();
-      center = -1;
+      files.clear();
+      canvas.style.visibility = 'hidden';
+      painted = center = -1;
       queue = [];
     }
     resizeCanvas();
@@ -151,16 +208,17 @@
       cancelAnimationFrame(raf);
       raf = 0;
     } else {
-      pump();
-      onScroll();
+      center = -1;
+      resizeCanvas();
     }
   });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', resizeCanvas);
-  window.addEventListener('load', onScroll);
+  window.addEventListener('load', resizeCanvas);
   window.addEventListener('hashchange', onScroll);
-  window.addEventListener('pageshow', onScroll);
-  resizeCanvas();
+  window.addEventListener('pageshow', resizeCanvas);
+  if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(document.body);
+  schedule();
 
   // Native anchors keep fragments, modifier clicks and browser history intact.
   function menu(open, restore = false) {

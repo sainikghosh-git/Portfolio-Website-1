@@ -62,7 +62,7 @@
         <h1>DisasterGrid</h1>
         <p class="deck">Rehearse a flood response on a shared map.</p>
         <span class="tags">Next.js &nbsp;·&nbsp; Express &nbsp;·&nbsp; PostGIS</span>
-        <div class="destinations"></div>
+        <div class="destinations"><a href="#screens" aria-label="View screenshots · DisasterGrid">View screenshots <span aria-hidden="true">→</span></a></div>
       </div>
       <figure class="lead-shot"><a href="/media/projects/disastergrid.webp" data-photo aria-label="Enlarge image, The training site introduces a simulated river flood."><img src="/media/projects/disastergrid.webp" alt="The training site introduces a simulated river flood." width="1440" height="844" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>The training site introduces a simulated river flood.</figcaption></figure>
     </div>
@@ -77,7 +77,7 @@
         <li><h3>Coordinate</h3><p>A participant acknowledges the assignment and records travel, arrival and completion.</p></li>
         <li><h3>Review</h3><p>Track kits issued and shelter arrivals, then compare resource use and unmet needs after three waves.</p></li></ol>
       </div>
-      <div class="gallery"><figure class="detail"><a href="/media/projects/map.webp" data-photo aria-label="Enlarge image, The exercise map places reports and team locations in one workspace."><img src="/media/projects/map.webp" alt="The exercise map places reports and team locations in one workspace." width="1440" height="1064" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The exercise map places reports and team locations in one workspace.</figcaption></figure>
+      <div class="gallery" id="screens"><figure class="detail"><a href="/media/projects/map.webp" data-photo aria-label="Enlarge image, The exercise map places reports and team locations in one workspace."><img src="/media/projects/map.webp" alt="The exercise map places reports and team locations in one workspace." width="1440" height="1064" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The exercise map places reports and team locations in one workspace.</figcaption></figure>
         <figure class="detail"><a href="/media/projects/drill.webp" data-photo aria-label="Enlarge image, The Monsoon drill briefing sets out the exercise before it starts."><img src="/media/projects/drill.webp" alt="The Monsoon drill briefing sets out the exercise before it starts." width="1440" height="1854" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The Monsoon drill briefing sets out the exercise before it starts.</figcaption></figure></div>
     </section>
     <section class="technical"><h2>Technical design</h2><p>Next.js serves the training interface. An Express API checks workspace access and uses PostgreSQL with PostGIS for spatial data. A local test exercised the restricted drill with two synthetic accounts.</p>

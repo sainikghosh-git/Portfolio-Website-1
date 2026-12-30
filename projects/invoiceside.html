@@ -62,7 +62,7 @@
         <h1>InvoiceSide</h1>
         <p class="deck">Keep an invoice intact after it leaves the draft folder.</p>
         <span class="tags">Next.js &nbsp;·&nbsp; MongoDB &nbsp;·&nbsp; PDFKit</span>
-        <div class="destinations"><a href="https://github.com/sainikghosh-git/InvoiceSide" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div class="destinations"><a href="https://github.com/sainikghosh-git/InvoiceSide" aria-label="View on GitHub · InvoiceSide" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="21" height="21" alt="">View on GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="lead-shot"><a href="/media/projects/invoiceside.webp" data-photo aria-label="Enlarge image, The invoice preview on the InvoiceSide homepage."><img src="/media/projects/invoiceside.webp" alt="The invoice preview on the InvoiceSide homepage." width="1440" height="829" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>The invoice preview on the InvoiceSide homepage.</figcaption></figure>
     </div>
@@ -77,7 +77,7 @@
         <li><h3>Preview</h3><p>Select a template, review totals and add a signature.</p></li>
         <li><h3>Publish</h3><p>Assign an invoice number, preserve the final details and download a PDF. Archive or recover documents from the dashboard.</p></li></ol>
       </div>
-      <div class="gallery"><figure class="detail"><a href="/media/projects/invoice.webp" data-photo aria-label="Enlarge image, The Classic template separates business details, line items and the amount due."><img src="/media/projects/invoice.webp" alt="The Classic template separates business details, line items and the amount due." width="788" height="1115" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The Classic template separates business details, line items and the amount due.</figcaption></figure></div>
+      <div class="gallery" id="screens"><figure class="detail"><a href="/media/projects/invoice.webp" data-photo aria-label="Enlarge image, The Classic template separates business details, line items and the amount due."><img src="/media/projects/invoice.webp" alt="The Classic template separates business details, line items and the amount due." width="788" height="1115" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The Classic template separates business details, line items and the amount due.</figcaption></figure></div>
     </section>
     <section class="technical"><h2>Technical design</h2><p>Next.js handles editing. Express validates requests and access tokens. A MongoDB transaction groups numbering, quota checks and the publication snapshot. PDFKit generates selectable text on the server.</p>
       <ol class="flow"><li>Draft</li><li>Publish transaction</li><li>Saved snapshot</li><li>PDF export</li></ol>

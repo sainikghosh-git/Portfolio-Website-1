@@ -27,16 +27,17 @@ function insert(key, content) {
   assert(home.includes(start) && home.includes(end));
   home = home.slice(0,home.indexOf(start)+start.length)+'\n'+content+'\n      '+home.slice(home.indexOf(end));
 }
-insert('cards',projects.map(p=>`        <a class="work-card product" href="${route(p)}" style="--accent:${p.color};--shot:shot-${p.slug}" aria-label="${esc(p.name)} case study, ${p.status}">
-          <div class="shot"><img src="${image(p.images[0][0])}" alt="${esc(p.images[0][1])}" loading="lazy" decoding="async"></div>
+insert('cards',projects.map(p=>`        <article class="work-card product" style="--accent:${p.color};--shot:shot-${p.slug}">
+          <a class="shot" href="${route(p)}" aria-label="${esc(p.name)} case study"><img src="${image(p.images[0][0])}" alt="${esc(p.images[0][1])}" loading="lazy" decoding="async"></a>
           <div class="product-copy">
             <div class="product-line">${logo(p)}<h3>${p.name}</h3></div>
             <span class="type">${p.category} · <strong>${p.status}</strong></span>
             <p>${esc(p.summary)}</p>
             ${tags(p)}
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
+            ${destinations(p,true)}
+            <a class="read" href="${route(p)}" aria-label="View case study for ${esc(p.name)}">View case study <span aria-hidden="true">→</span></a>
           </div>
-        </a>`).join('\n'));
+        </article>`).join('\n'));
 insert('services',services.filter(([,copy])=>copy).map(([label,copy])=>`        <article class="offer">
           <h3>${esc(label)}</h3>
           <p>${esc(copy)}</p>
@@ -47,8 +48,17 @@ home=home.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,()=>
 fs.writeFileSync('index.html',home);
 assert.equal(new Set(projects.map(route)).size,projects.length);
 fs.mkdirSync('projects',{recursive:true});
-function link(url,label){
-  return url ? `<a href="${esc(url)}"${url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':''}>${label} ↗</a>` : '';
+function destinations(p, home = false) {
+  function button(url, label, icon = '') {
+    const external = url.startsWith('https:');
+    return `<a href="${esc(url)}" aria-label="${esc(label)} · ${esc(p.name)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${icon}${esc(label)} <span aria-hidden="true">${external?'↗':'→'}</span></a>`;
+  }
+  const links = [];
+  if (p.demo && !(home && p.demo === '/')) links.push(button(p.demo, p.demoLabel || 'Live demo'));
+  if (p.repo) links.push(button(p.repo, links.length ? 'GitHub' : 'View on GitHub',
+    '<img src="/media/icons/github.svg" width="21" height="21" alt="">'));
+  if (!links.length) links.push(button((home ? route(p) : '') + '#screens', 'View screenshots'));
+  return `<div class="destinations">${links.join('')}</div>`;
 }
 function photo([file,caption],i) {
   return `<figure class="${i?'detail':'lead-shot'}"><a href="${image(file)}" data-photo aria-label="Enlarge image, ${esc(caption)}"><img src="${image(file)}" alt="${esc(caption)}" ${size(file)} ${i?'loading="lazy"':'fetchpriority="high"'}><span aria-hidden="true">⤢</span></a><figcaption>${esc(caption)}</figcaption></figure>`;
@@ -95,7 +105,7 @@ projects.forEach((p,i)=>{
         <h1>${p.name}</h1>
         <p class="deck">${esc(p.title)}</p>
         ${tags(p)}
-        <div class="destinations">${link(p.demo,p.demoLabel||'Live demo')}${link(p.repo,'GitHub')}</div>
+        ${destinations(p)}
       </div>
       ${photo(p.images[0],0)}
     </div>
@@ -108,7 +118,7 @@ projects.forEach((p,i)=>{
         <h2>${esc(p.walkthrough)}</h2>
         <ol>${p.steps.map(([heading,body])=>`<li><h3>${esc(heading)}</h3><p>${esc(body)}</p></li>`).join('\n        ')}</ol>
       </div>
-      <div class="gallery">${p.images.slice(1).map((img,j)=>photo(img,j+1)).join('\n        ')}</div>
+      <div class="gallery" id="screens">${p.images.slice(1).map((img,j)=>photo(img,j+1)).join('\n        ')}</div>
     </section>
     <section class="technical"><h2>Technical design</h2><p>${esc(p.architecture)}</p>
       ${p.flow?'<ol class="flow">'+p.flow.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ol>':''}

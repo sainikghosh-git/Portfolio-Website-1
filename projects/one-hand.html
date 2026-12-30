@@ -62,7 +62,7 @@
         <h1>One Hand</h1>
         <p class="deck">Bring browser controls to the side within reach.</p>
         <span class="tags">Manifest V3 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; React</span>
-        <div class="destinations"></div>
+        <div class="destinations"><a href="#screens" aria-label="View screenshots · One Hand">View screenshots <span aria-hidden="true">→</span></a></div>
       </div>
       <figure class="lead-shot"><a href="/media/projects/onehand.webp" data-photo aria-label="Enlarge image, Smart Reach lists four controls from a local trail guide."><img src="/media/projects/onehand.webp" alt="Smart Reach lists four controls from a local trail guide." width="1280" height="800" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>Smart Reach lists four controls from a local trail guide.</figcaption></figure>
     </div>
@@ -77,7 +77,7 @@
         <li><h3>Reach a control</h3><p>Scan, choose a target by code or pointer, then confirm or cancel. Quick Commands also supports keyboard selection.</p></li>
         <li><h3>Stay oriented</h3><p>Scroll a page or nested area, switch tabs by number and pause the dock when it gets in the way.</p></li></ol>
       </div>
-      <div class="gallery"><figure class="detail"><a href="/media/projects/dock.webp" data-photo aria-label="Enlarge image, Dock settings let the user choose the side, size and visible controls."><img src="/media/projects/dock.webp" alt="Dock settings let the user choose the side, size and visible controls." width="1280" height="800" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>Dock settings let the user choose the side, size and visible controls.</figcaption></figure></div>
+      <div class="gallery" id="screens"><figure class="detail"><a href="/media/projects/dock.webp" data-photo aria-label="Enlarge image, Dock settings let the user choose the side, size and visible controls."><img src="/media/projects/dock.webp" alt="Dock settings let the user choose the side, size and visible controls." width="1280" height="800" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>Dock settings let the user choose the side, size and visible controls.</figcaption></figure></div>
     </section>
     <section class="technical"><h2>Technical design</h2><p>WXT packages React and TypeScript as a Manifest V3 extension. A content script mounts the controls. The extension worker checks requests and stores preferences locally. There is no remote account.</p>
       <ol class="flow"><li>Dock</li><li>Content script</li><li>Extension worker</li><li>Chrome controls</li></ol>

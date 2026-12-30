@@ -136,6 +136,7 @@
     </picture>
     <canvas id="sequence-canvas"></canvas>
     <div class="stage-overlay"></div>
+    <div class="stage-shade"></div>
   </div>
 
   <!-- Sticky Top Navigation Header -->
@@ -148,6 +149,7 @@
       <nav class="main-nav" aria-label="Main Navigation" id="main-nav">
         <div class="nav-backdrop" aria-hidden="true"></div>
         <ul class="nav-list">
+          <li><a href="#skills" class="nav-link">SKILLS</a></li>
           <li><a href="#work" class="nav-link">PROJECTS</a></li>
           <li><a href="#services" class="nav-link">SERVICES</a></li>
           <li><a href="#about" class="nav-link">ABOUT</a></li>
@@ -202,8 +204,8 @@
             <a href="#work" class="btn-ghost">View My Work <span aria-hidden="true">↓</span></a>
           </div>
           <div class="profiles">
-            <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/sainikghosh-git" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/sainik-ghosh" target="_blank" rel="noopener noreferrer"><img src="/media/icons/linkedin.svg" width="22" height="22" alt="">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sainikghosh-git" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="22" height="22" alt="">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-meta-col">
@@ -226,146 +228,6 @@
       </div>
     </section>
 
-
-    <section class="work-section" id="work">
-      <div class="section-header">
-        <div><span class="section-kicker">PORTFOLIO</span><h2 class="section-title">Selected projects</h2></div>
-        <a class="section-link" href="#services">Services ↓</a>
-      </div>
-      <div class="work-grid" id="project-list"><!-- cards -->
-        <a class="work-card product" href="/projects/unispent" style="--accent:#54dfb4;--shot:shot-unispent" aria-label="UniSpent case study, Staging">
-          <div class="shot"><img src="/media/projects/unispent.webp" alt="The landing page puts today’s spending allowance beside the wallet." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark uniicon" src="/media/projects/uniicon.webp" alt="" width="32" height="32"><h3>UniSpent</h3></div>
-            <span class="type">Student finance · <strong>Staging</strong></span>
-            <p>Plan an allowance, track spending and split shared costs in rupees.</p>
-            <span class="tags">Next.js &nbsp;·&nbsp; Express &nbsp;·&nbsp; PostgreSQL</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/invoiceside" style="--accent:#90b4ff;--shot:shot-invoiceside" aria-label="InvoiceSide case study, Working build">
-          <div class="shot"><img src="/media/projects/invoiceside.webp" alt="The invoice preview on the InvoiceSide homepage." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark invoiceicon" src="/media/projects/invoiceicon.webp" alt="" width="32" height="32"><h3>InvoiceSide</h3></div>
-            <span class="type">Business software · <strong>Working build</strong></span>
-            <p>Create a branded invoice, save drafts and export a finished PDF.</p>
-            <span class="tags">Next.js &nbsp;·&nbsp; MongoDB &nbsp;·&nbsp; PDFKit</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/one-hand" style="--accent:#86ddc8;--shot:shot-one-hand" aria-label="One Hand case study, Prototype 0.9.1">
-          <div class="shot"><img src="/media/projects/onehand.webp" alt="Smart Reach lists four controls from a local trail guide." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark oneicon" src="/media/projects/oneicon.webp" alt="" width="32" height="32"><h3>One Hand</h3></div>
-            <span class="type">Accessibility · <strong>Prototype 0.9.1</strong></span>
-            <p>Reach links, scroll a page and switch tabs from a movable Chrome dock.</p>
-            <span class="tags">Manifest V3 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; React</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/disastergrid" style="--accent:#6dd6cf;--shot:shot-disastergrid" aria-label="DisasterGrid case study, In development">
-          <div class="shot"><img src="/media/projects/disastergrid.webp" alt="The training site introduces a simulated river flood." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark gridicon" src="/media/projects/gridicon.webp" alt="" width="32" height="32"><h3>DisasterGrid</h3></div>
-            <span class="type">GIS training · <strong>In development</strong></span>
-            <p>A training simulation for coordinating reports, teams and shelter space.</p>
-            <span class="tags">Next.js &nbsp;·&nbsp; Express &nbsp;·&nbsp; PostGIS</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/lerqen" style="--accent:#93bfff;--shot:shot-lerqen" aria-label="LerQEN case study, Public demo">
-          <div class="shot"><img src="/media/projects/lerqen.webp" alt="The dashboard pairs today’s plan with chapter progress." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark lericon" src="/media/projects/lericon.webp" alt="" width="32" height="32"><h3>LerQEN</h3></div>
-            <span class="type">Study planning · <strong>Public demo</strong></span>
-            <p>Organize YouTube lessons into focused sessions and spaced revision.</p>
-            <span class="tags">Next.js &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; TypeScript</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/confiiva" style="--accent:#c3a8ff;--shot:shot-confiiva" aria-label="Confiiva case study, Frontend only">
-          <div class="shot"><img src="/media/projects/confiiva.webp" alt="The first screen introduces a short conversation rehearsal." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark conficon" src="/media/projects/conficon.webp" alt="" width="32" height="32"><h3>Confiiva</h3></div>
-            <span class="type">Interaction design · <strong>Frontend only</strong></span>
-            <p>Explore a private practice flow for interviews and difficult conversations.</p>
-            <span class="tags">React &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; Motion</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/sunbreak-bay" style="--accent:#ffd07e;--shot:shot-sunbreak-bay" aria-label="Sunbreak Bay case study, Playable prototype">
-          <div class="shot"><img src="/media/projects/sunbreak.webp" alt="The WebGL build opens under the shorter title Sunbreak." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><img class="mark sunicon" src="/media/projects/sunicon.webp" alt="" width="32" height="32"><h3>Sunbreak Bay</h3></div>
-            <span class="type">3D platformer · <strong>Playable prototype</strong></span>
-            <p>Cross floating islands, choose a route and collect up to 92 coins.</p>
-            <span class="tags">Unity &nbsp;·&nbsp; Blender &nbsp;·&nbsp; WebGL</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="work-card product" href="/projects/portfolio" style="--accent:#5de2ff;--shot:shot-portfolio" aria-label="Interactive Portfolio case study, Live">
-          <div class="shot"><img src="/media/projects/portfolio.webp" alt="The original cinematic homepage before the freelance and case study update." loading="lazy" decoding="async"></div>
-          <div class="product-copy">
-            <div class="product-line"><span class="mini-sg" aria-hidden="true">SG</span><h3>Interactive Portfolio</h3></div>
-            <span class="type">Creative frontend · <strong>Live</strong></span>
-            <p>A scroll-controlled portrait and a direct route from case study to enquiry.</p>
-            <span class="tags">Canvas 2D &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Supabase</span>
-            <span class="read">View case study <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-      <!-- /cards --></div>
-    </section>
-
-    <section class="work-section" id="services">
-      <div class="section-header">
-        <div><span class="section-kicker">FREELANCE</span><h2 class="section-title">Services</h2></div>
-      </div>
-      <div class="offers"><!-- services -->
-        <article class="offer">
-          <h3>Website development</h3>
-          <p>Give visitors a clear next step with a responsive business site, landing page, portfolio or redesign.</p>
-          <a href="#contact" data-service="Website development" aria-label="Request a quote for Website development">Request a quote ↗</a>
-        </article>
-        <article class="offer">
-          <h3>Product or MVP development</h3>
-          <p>Try one important workflow in a working prototype, custom dashboard or small web app. We’ll agree on scope and AI-assisted development up front.</p>
-          <a href="#contact" data-service="Product or MVP development" aria-label="Request a quote for Product or MVP development">Request a quote ↗</a>
-        </article>
-        <article class="offer">
-          <h3>Short-form video editing</h3>
-          <p>Turn your footage into a Reel or YouTube Short with a tighter cut, supporting B-roll and motion graphics.</p>
-          <a href="#contact" data-service="Short-form video editing" aria-label="Request a quote for Short-form video editing">Request a quote ↗</a>
-        </article>
-        <article class="offer">
-          <h3>Thumbnail design</h3>
-          <p>Give your YouTube video a clear focal point. I’ll develop a custom thumbnail concept around the title and your channel’s style.</p>
-          <a href="#contact" data-service="Thumbnail design" aria-label="Request a quote for Thumbnail design">Request a quote ↗</a>
-        </article>
-      <!-- /services --></div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="about-card">
-        <div class="about-header">
-          <span class="about-tag">✦ ABOUT ME</span>
-          <h2 class="about-headline">I build around problems I know.</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-main-text">
-            <p class="about-p lead">Keeping a student allowance on track led to UniSpent. Turning a queue of saved lectures into a study plan is the idea behind LerQEN.</p>
-            <p class="about-p">I’m interested in how AI can help me turn an idea into something I can try. I use it extensively while building, and I’m working on reading, writing and debugging more code independently. Outside development, I edit short videos and design thumbnails.</p>
-          </div>
-          <div class="info-block">
-            <div class="schools">
-              <img src="/media/icons/vedam.webp" loading="lazy" alt="Vedam School of Technology">
-              <img src="/media/icons/adypu.png" loading="lazy" alt="ADYPU">
-            </div>
-            <h3 class="info-val">B.Tech Computer Science &amp; Artificial Intelligence</h3>
-            <p class="info-desc">First year · 2026–2030<br>Vedam School of Technology in partnership with Ajeenkya DY Patil University</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="split-section" id="skills">
       <div class="section-header"><h2 class="section-title">Skills &amp; technologies</h2></div>
@@ -423,6 +285,154 @@
             <span class="skill-badge">Debugging</span>
           </div>
           <p class="tool-note">I’m practising writing code independently, following errors back to their source and understanding how React handles state.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-header">
+        <div><span class="section-kicker">PORTFOLIO</span><h2 class="section-title">Selected projects</h2></div>
+        <a class="section-link" href="#services">Services ↓</a>
+      </div>
+      <div class="work-grid" id="project-list"><!-- cards -->
+        <article class="work-card product" style="--accent:#54dfb4;--shot:shot-unispent">
+          <a class="shot" href="/projects/unispent" aria-label="UniSpent case study"><img src="/media/projects/unispent.webp" alt="The landing page puts today’s spending allowance beside the wallet." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark uniicon" src="/media/projects/uniicon.webp" alt="" width="32" height="32"><h3>UniSpent</h3></div>
+            <span class="type">Student finance · <strong>Staging</strong></span>
+            <p>Plan an allowance, track spending and split shared costs in rupees.</p>
+            <span class="tags">Next.js &nbsp;·&nbsp; Express &nbsp;·&nbsp; PostgreSQL</span>
+            <div class="destinations"><a href="https://unispent-staging-git-staging-shoorveer.vercel.app/" aria-label="Staging preview · UniSpent" target="_blank" rel="noopener noreferrer">Staging preview <span aria-hidden="true">↗</span></a><a href="https://github.com/sainikghosh-git/UniSpent" aria-label="GitHub · UniSpent" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="21" height="21" alt="">GitHub <span aria-hidden="true">↗</span></a></div>
+            <a class="read" href="/projects/unispent" aria-label="View case study for UniSpent">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#90b4ff;--shot:shot-invoiceside">
+          <a class="shot" href="/projects/invoiceside" aria-label="InvoiceSide case study"><img src="/media/projects/invoiceside.webp" alt="The invoice preview on the InvoiceSide homepage." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark invoiceicon" src="/media/projects/invoiceicon.webp" alt="" width="32" height="32"><h3>InvoiceSide</h3></div>
+            <span class="type">Business software · <strong>Working build</strong></span>
+            <p>Create a branded invoice, save drafts and export a finished PDF.</p>
+            <span class="tags">Next.js &nbsp;·&nbsp; MongoDB &nbsp;·&nbsp; PDFKit</span>
+            <div class="destinations"><a href="https://github.com/sainikghosh-git/InvoiceSide" aria-label="View on GitHub · InvoiceSide" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="21" height="21" alt="">View on GitHub <span aria-hidden="true">↗</span></a></div>
+            <a class="read" href="/projects/invoiceside" aria-label="View case study for InvoiceSide">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#86ddc8;--shot:shot-one-hand">
+          <a class="shot" href="/projects/one-hand" aria-label="One Hand case study"><img src="/media/projects/onehand.webp" alt="Smart Reach lists four controls from a local trail guide." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark oneicon" src="/media/projects/oneicon.webp" alt="" width="32" height="32"><h3>One Hand</h3></div>
+            <span class="type">Accessibility · <strong>Prototype 0.9.1</strong></span>
+            <p>Reach links, scroll a page and switch tabs from a movable Chrome dock.</p>
+            <span class="tags">Manifest V3 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; React</span>
+            <div class="destinations"><a href="/projects/one-hand#screens" aria-label="View screenshots · One Hand">View screenshots <span aria-hidden="true">→</span></a></div>
+            <a class="read" href="/projects/one-hand" aria-label="View case study for One Hand">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#6dd6cf;--shot:shot-disastergrid">
+          <a class="shot" href="/projects/disastergrid" aria-label="DisasterGrid case study"><img src="/media/projects/disastergrid.webp" alt="The training site introduces a simulated river flood." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark gridicon" src="/media/projects/gridicon.webp" alt="" width="32" height="32"><h3>DisasterGrid</h3></div>
+            <span class="type">GIS training · <strong>In development</strong></span>
+            <p>A training simulation for coordinating reports, teams and shelter space.</p>
+            <span class="tags">Next.js &nbsp;·&nbsp; Express &nbsp;·&nbsp; PostGIS</span>
+            <div class="destinations"><a href="/projects/disastergrid#screens" aria-label="View screenshots · DisasterGrid">View screenshots <span aria-hidden="true">→</span></a></div>
+            <a class="read" href="/projects/disastergrid" aria-label="View case study for DisasterGrid">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#93bfff;--shot:shot-lerqen">
+          <a class="shot" href="/projects/lerqen" aria-label="LerQEN case study"><img src="/media/projects/lerqen.webp" alt="The dashboard pairs today’s plan with chapter progress." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark lericon" src="/media/projects/lericon.webp" alt="" width="32" height="32"><h3>LerQEN</h3></div>
+            <span class="type">Study planning · <strong>Public demo</strong></span>
+            <p>Organize YouTube lessons into focused sessions and spaced revision.</p>
+            <span class="tags">Next.js &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; TypeScript</span>
+            <div class="destinations"><a href="https://lerqen.vercel.app/" aria-label="Live demo · LerQEN" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a></div>
+            <a class="read" href="/projects/lerqen" aria-label="View case study for LerQEN">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#c3a8ff;--shot:shot-confiiva">
+          <a class="shot" href="/projects/confiiva" aria-label="Confiiva case study"><img src="/media/projects/confiiva.webp" alt="The first screen introduces a short conversation rehearsal." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark conficon" src="/media/projects/conficon.webp" alt="" width="32" height="32"><h3>Confiiva</h3></div>
+            <span class="type">Interaction design · <strong>Frontend only</strong></span>
+            <p>Explore a private practice flow for interviews and difficult conversations.</p>
+            <span class="tags">React &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; Motion</span>
+            <div class="destinations"><a href="https://confiiva.vercel.app/" aria-label="Live demo · Confiiva" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a></div>
+            <a class="read" href="/projects/confiiva" aria-label="View case study for Confiiva">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#ffd07e;--shot:shot-sunbreak-bay">
+          <a class="shot" href="/projects/sunbreak-bay" aria-label="Sunbreak Bay case study"><img src="/media/projects/sunbreak.webp" alt="The WebGL build opens under the shorter title Sunbreak." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><img class="mark sunicon" src="/media/projects/sunicon.webp" alt="" width="32" height="32"><h3>Sunbreak Bay</h3></div>
+            <span class="type">3D platformer · <strong>Playable prototype</strong></span>
+            <p>Cross floating islands, choose a route and collect up to 92 coins.</p>
+            <span class="tags">Unity &nbsp;·&nbsp; Blender &nbsp;·&nbsp; WebGL</span>
+            <div class="destinations"><a href="https://sunbreak-bay.vercel.app/" aria-label="Play Sunbreak · Sunbreak Bay" target="_blank" rel="noopener noreferrer">Play Sunbreak <span aria-hidden="true">↗</span></a></div>
+            <a class="read" href="/projects/sunbreak-bay" aria-label="View case study for Sunbreak Bay">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work-card product" style="--accent:#5de2ff;--shot:shot-portfolio">
+          <a class="shot" href="/projects/portfolio" aria-label="Interactive Portfolio case study"><img src="/media/projects/portfolio.webp" alt="The original cinematic homepage before the freelance and case study update." loading="lazy" decoding="async"></a>
+          <div class="product-copy">
+            <div class="product-line"><span class="mini-sg" aria-hidden="true">SG</span><h3>Interactive Portfolio</h3></div>
+            <span class="type">Creative frontend · <strong>Live</strong></span>
+            <p>A scroll-controlled portrait and a direct route from case study to enquiry.</p>
+            <span class="tags">Canvas 2D &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Supabase</span>
+            <div class="destinations"><a href="https://github.com/sainikghosh-git/Portfolio-Website-1" aria-label="View on GitHub · Interactive Portfolio" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="21" height="21" alt="">View on GitHub <span aria-hidden="true">↗</span></a></div>
+            <a class="read" href="/projects/portfolio" aria-label="View case study for Interactive Portfolio">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      <!-- /cards --></div>
+    </section>
+
+    <section class="work-section" id="services">
+      <div class="section-header">
+        <div><span class="section-kicker">FREELANCE</span><h2 class="section-title">Services</h2></div>
+      </div>
+      <div class="offers"><!-- services -->
+        <article class="offer">
+          <h3>Website development</h3>
+          <p>Give visitors a clear next step with a responsive business site, landing page, portfolio or redesign.</p>
+          <a href="#contact" data-service="Website development" aria-label="Request a quote for Website development">Request a quote ↗</a>
+        </article>
+        <article class="offer">
+          <h3>Product or MVP development</h3>
+          <p>Try one important workflow in a working prototype, custom dashboard or small web app. We’ll agree on scope and AI-assisted development up front.</p>
+          <a href="#contact" data-service="Product or MVP development" aria-label="Request a quote for Product or MVP development">Request a quote ↗</a>
+        </article>
+        <article class="offer">
+          <h3>Short-form video editing</h3>
+          <p>Turn your footage into a Reel or YouTube Short with a tighter cut, supporting B-roll and motion graphics.</p>
+          <a href="#contact" data-service="Short-form video editing" aria-label="Request a quote for Short-form video editing">Request a quote ↗</a>
+        </article>
+        <article class="offer">
+          <h3>Thumbnail design</h3>
+          <p>Give your YouTube video a clear focal point. I’ll develop a custom thumbnail concept around the title and your channel’s style.</p>
+          <a href="#contact" data-service="Thumbnail design" aria-label="Request a quote for Thumbnail design">Request a quote ↗</a>
+        </article>
+      <!-- /services --></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-card">
+        <div class="about-header">
+          <span class="about-tag">✦ ABOUT ME</span>
+          <h2 class="about-headline">I build around problems I know.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-main-text">
+            <p class="about-p lead">Keeping a student allowance on track led to UniSpent. Turning a queue of saved lectures into a study plan is the idea behind LerQEN.</p>
+            <p class="about-p">I’m interested in how AI can help me turn an idea into something I can try. I use it extensively while building, and I’m working on reading, writing and debugging more code independently. Outside development, I edit short videos and design thumbnails.</p>
+          </div>
+          <div class="info-block">
+            <div class="schools">
+              <img src="/media/icons/vedam.webp" loading="lazy" alt="Vedam School of Technology">
+              <img src="/media/icons/adypu.png" loading="lazy" alt="ADYPU">
+            </div>
+            <h3 class="info-val">B.Tech Computer Science &amp; Artificial Intelligence</h3>
+            <p class="info-desc">First year · 2026–2030<br>Vedam School of Technology in partnership with Ajeenkya DY Patil University</p>
+          </div>
         </div>
       </div>
     </section>

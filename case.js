@@ -17,6 +17,19 @@
     show(i);
     modal.showModal();
   }));
+  if (modal.showModal) {
+    if (location.hash === '#screens') {
+      history.replaceState(null, '', location.pathname + location.search);
+      show(0);
+      modal.showModal();
+    }
+    document.querySelector('a[href="#screens"]')?.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(0);
+      modal.showModal();
+    });
+  }
   modal.addEventListener('click', e => {
     if (e.target === modal) modal.close();
     if (e.target.dataset.step) show(current + Number(e.target.dataset.step));

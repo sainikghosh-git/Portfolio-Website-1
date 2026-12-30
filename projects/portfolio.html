@@ -62,22 +62,22 @@
         <h1>Interactive Portfolio</h1>
         <p class="deck">A portrait that moves at the reader’s pace.</p>
         <span class="tags">Canvas 2D &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Supabase</span>
-        <div class="destinations"><a href="/">Open portfolio ↗</a><a href="https://github.com/sainikghosh-git/Portfolio-Website-1" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div class="destinations"><a href="/" aria-label="Open portfolio · Interactive Portfolio">Open portfolio <span aria-hidden="true">→</span></a><a href="https://github.com/sainikghosh-git/Portfolio-Website-1" aria-label="GitHub · Interactive Portfolio" target="_blank" rel="noopener noreferrer"><img src="/media/icons/github.svg" width="21" height="21" alt="">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="lead-shot"><a href="/media/projects/portfolio.webp" data-photo aria-label="Enlarge image, The original cinematic homepage before the freelance and case study update."><img src="/media/projects/portfolio.webp" alt="The original cinematic homepage before the freelance and case study update." width="1440" height="837" fetchpriority="high"><span aria-hidden="true">⤢</span></a><figcaption>The original cinematic homepage before the freelance and case study update.</figcaption></figure>
     </div>
     <div class="two">
       <section><h2>The problem</h2><p>The portrait makes the homepage personal, but downloading and holding an entire sequence in memory can get in the way of reading it on a phone.</p></section>
-      <section><h2>The approach</h2><p>The site maps scroll position to 192 frames. A static portrait appears first. The renderer draws the nearest available image while the requested frame is loading.</p></section>
+      <section><h2>The approach</h2><p>The site maps scroll position to 192 frames. A static portrait appears first. The renderer blends adjacent frames for small scroll movements. If a frame is still loading, it uses the closest available image.</p></section>
     </div>
     <section class="walk">
       <div>
         <h2>Inside the renderer</h2>
         <ol><li><h3>Choose the source</h3><p>The original PNG set totals 95.27 MB. WebP copies total 9.01 MB at desktop size and 3.13 MB at mobile size. These are file sizes, not measured visit traffic.</p></li>
-        <li><h3>Limit decoding</h3><p>A shared queue limits concurrent work. The cache keeps up to 12 mobile or 24 desktop frames and releases distant bitmaps.</p></li>
+        <li><h3>Limit decoding</h3><p>The queue gives the visible frames priority and looks ahead in the direction of travel. I keep up to 12 decoded frames on mobile or 24 on desktop and reuse compressed files when scrolling back.</p></li>
         <li><h3>Respect preferences</h3><p>The renderer pauses in hidden tabs and uses a still portrait for reduced motion. Click sounds are opt-in.</p></li></ol>
       </div>
-      <div class="gallery"><figure class="detail"><a href="/media/projects/enquiry.webp" data-photo aria-label="Enlarge image, The updated enquiry form collects scope, budget and timing."><img src="/media/projects/enquiry.webp" alt="The updated enquiry form collects scope, budget and timing." width="1184" height="842" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The updated enquiry form collects scope, budget and timing.</figcaption></figure></div>
+      <div class="gallery" id="screens"><figure class="detail"><a href="/media/projects/enquiry.webp" data-photo aria-label="Enlarge image, The updated enquiry form collects scope, budget and timing."><img src="/media/projects/enquiry.webp" alt="The updated enquiry form collects scope, budget and timing." width="1184" height="842" loading="lazy"><span aria-hidden="true">⤢</span></a><figcaption>The updated enquiry form collects scope, budget and timing.</figcaption></figure></div>
     </section>
     <section class="technical"><h2>Technical design</h2><p>Static HTML and CSS carry the content. JavaScript runs Canvas and Web Audio. A Node.js contact endpoint validates enquiries and stores messages in Supabase for the private inbox.</p>
       <ol class="flow"><li>Scroll position</li><li>Frame queue</li><li>Bitmap cache</li><li>Canvas 2D</li></ol>
