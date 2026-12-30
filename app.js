@@ -20,6 +20,7 @@
   const stage = document.querySelector('#stage');
   const shade = stage.querySelector('.stage-shade');
   const nav = document.querySelector('#main-nav');
+  const list = nav.querySelector('.nav-list');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(a => document.querySelector(a.hash));
   const toggle = document.querySelector('#mobile-menu-toggle');
@@ -129,8 +130,17 @@
     painted = position;
   }
 
-  let offset = 0, extent, heroHeight, stops, active = -1, previousTime = 0;
+  let offset = 0, extent, heroHeight, stops, pills, active = -1, previousTime = 0;
   let layoutDirty = true, scrollDirty = true;
+  function highlight(index) {
+    const pill = pills[index];
+    list.classList.toggle('has-current', !!pill);
+    if (!pill) return;
+    list.style.setProperty('--pill-x', pill.x + 'px');
+    list.style.setProperty('--pill-y', pill.y + 'px');
+    list.style.setProperty('--pill-width', pill.width + 'px');
+  }
+
   function measure() {
     const width = stage.clientWidth, height = stage.clientHeight;
     // Cap the backing store at source resolution, including on Retina displays.
@@ -141,6 +151,10 @@
     extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     heroHeight = hero.offsetHeight;
     stops = sections.map(section => section.getBoundingClientRect().top + scrollY - innerHeight * 0.35);
+    pills = [...list.children].map(item => ({
+      x: item.offsetLeft, y: item.offsetTop + item.offsetHeight / 2, width: item.offsetWidth
+    }));
+    highlight(active);
     if (w !== canvas.width || h !== canvas.height || shift !== offset) {
       canvas.width = w;
       canvas.height = h;
@@ -161,6 +175,7 @@
       links[active]?.removeAttribute('aria-current');
       links[next]?.setAttribute('aria-current', 'location');
       active = next;
+      highlight(active);
     }
     scrollDirty = false;
   }
@@ -217,7 +232,11 @@
   window.addEventListener('load', resizeCanvas);
   window.addEventListener('hashchange', onScroll);
   window.addEventListener('pageshow', resizeCanvas);
-  if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(document.body);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(resizeCanvas);
+    observer.observe(document.body);
+    observer.observe(list);
+  }
   schedule();
 
   // Native anchors keep fragments, modifier clicks and browser history intact.
@@ -251,6 +270,31 @@
   });
   menu(false);
   document.body.classList.add('enhanced');
+
+  // Keep native lazy loading. Only show a placeholder while a preview is pending.
+  for (const image of document.querySelectorAll('.shot img')) {
+    if (image.complete) continue;
+    const shot = image.parentElement;
+    shot.classList.add('loading');
+    const reveal = () => shot.classList.remove('loading');
+    image.addEventListener('load', () => image.decode ? image.decode().then(reveal, reveal) : reveal(), { once:true });
+    image.addEventListener('error', reveal, { once:true });
+  }
+
+  // A small pointer pull only on the two main actions, with no animation loop.
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+  for (const button of document.querySelectorAll('.hero-actions a')) {
+    button.addEventListener('pointermove', e => {
+      if (motion.matches || !finePointer.matches || e.pointerType !== 'mouse') return;
+      const box = button.getBoundingClientRect();
+      button.style.setProperty('--pull-x', (e.clientX - box.left - box.width / 2) * .04 + 'px');
+      button.style.setProperty('--pull-y', (e.clientY - box.top - box.height / 2) * .08 + 'px');
+    });
+    button.addEventListener('pointerleave', () => {
+      button.style.removeProperty('--pull-x');
+      button.style.removeProperty('--pull-y');
+    });
+  }
 
   if ('IntersectionObserver' in window && !motion.matches) {
     const observer = new IntersectionObserver(entries => {

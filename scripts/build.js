@@ -34,8 +34,10 @@ insert('cards',projects.map(p=>`        <article class="work-card product" style
             <span class="type">${p.category} · <strong>${p.status}</strong></span>
             <p>${esc(p.summary)}</p>
             ${tags(p)}
-            ${destinations(p,true)}
-            <a class="read" href="${route(p)}" aria-label="View case study for ${esc(p.name)}">View case study <span aria-hidden="true">→</span></a>
+            <div class="product-actions">
+              ${destinations(p,true)}
+              <a class="read" href="${route(p)}" aria-label="View case study for ${esc(p.name)}">Case study <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>`).join('\n'));
 insert('services',services.filter(([,copy])=>copy).map(([label,copy])=>`        <article class="offer">
@@ -54,9 +56,16 @@ function destinations(p, home = false) {
     return `<a href="${esc(url)}" aria-label="${esc(label)} · ${esc(p.name)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${icon}${esc(label)} <span aria-hidden="true">${external?'↗':'→'}</span></a>`;
   }
   const links = [];
-  if (p.demo && !(home && p.demo === '/')) links.push(button(p.demo, p.demoLabel || 'Live demo'));
-  if (p.repo) links.push(button(p.repo, links.length ? 'GitHub' : 'View on GitHub',
-    '<img src="/media/icons/github.svg" width="21" height="21" alt="">'));
+  if (p.demo && !(home && p.demo === '/')) {
+    const label = home && p.status === 'Staging' ? 'Preview' : p.demoLabel || 'Live demo';
+    links.push(button(p.demo, label));
+  }
+  if (p.repo) {
+    const icon = '<img src="/media/icons/github.svg" width="21" height="21" alt="">';
+    if (home && links.length) {
+      links.push(`<a href="${esc(p.repo)}" class="repo-icon" aria-label="GitHub · ${esc(p.name)}" title="View on GitHub" target="_blank" rel="noopener noreferrer">${icon}</a>`);
+    } else links.push(button(p.repo, links.length ? 'GitHub' : 'View on GitHub', icon));
+  }
   if (!links.length) links.push(button((home ? route(p) : '') + '#screens', 'View screenshots'));
   return `<div class="destinations">${links.join('')}</div>`;
 }
