@@ -20,6 +20,7 @@ const person = {'@type':'Person','@id':origin+'/#person',name:'Sainik Ghosh',url
 const schema = p => ({'@type':'CreativeWork',name:p.name,description:p.summary,url:origin+route(p),image:origin+image(p.images[0][0]),creator:{'@id':person['@id']}});
 const structured = list => JSON.stringify({'@context':'https://schema.org','@graph':[person,...list.map(schema)]},null,2).replaceAll('<','\\u003c');
 let home = fs.readFileSync('index.html','utf8');
+const resumeLink = home.match(/<a class="btn-talk resume-link"[\s\S]*?<\/a>/)[0];
 const favicon = home.match(/<link rel="icon".+>/)[0];
 const fonts = home.match(/<link href="https:\/\/fonts.googleapis.com[^>]+>/)[0];
 function insert(key, content) {
@@ -55,7 +56,8 @@ function destinations(p, home = false) {
     return `<a href="${esc(url)}" aria-label="${esc(label)} · ${esc(p.name)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${icon}${esc(label)} <span aria-hidden="true">${external?'↗':'→'}</span></a>`;
   }
   const links = [];
-  if (p.demo && !(home && p.demo === '/')) {
+  if (home && p.demo === '/') links.push(button('#hero', 'Portfolio'));
+  else if (p.demo) {
     const label = home && p.status === 'Staging' ? 'Preview' : p.demoLabel || 'Live demo';
     links.push(button(p.demo, label));
   }
@@ -104,7 +106,7 @@ projects.forEach((p,i)=>{
   <header class="study-nav">
     <a class="brand-logo" href="/" aria-label="Sainik Ghosh home"><span class="logo-mark">SG</span></a>
     <a href="/#work" data-back>← Projects</a>
-    <a class="btn-talk" href="/#contact">Hire Me ↗</a>
+    ${resumeLink}
   </header>
   <main id="study">
     <div class="intro">

@@ -23,12 +23,10 @@ a { color:inherit; }
 }
 .hero-actions a { text-transform:uppercase; justify-content:center; padding-inline:8px; }
 .profiles { margin-top:18px; }
-.resume-link {
-  display:inline-flex; align-items:center; gap:9px; min-height:44px; margin-top:9px;
-  font:600 .88rem var(--font-mono); text-decoration:none; color:#ecebf2; transition:color .2s ease;
+.resume-link { text-transform:uppercase; }
+@media(max-width:930px) {
+  .resume-link .download-label { display:none; }
 }
-.resume-link svg, .resume-link:is(:hover,:focus-visible) { color:var(--accent-cyan); }
-.resume-link span { font-size:.72rem; letter-spacing:.08em; color:#b9b8c6; }
 .destinations { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
 .profiles a, .destinations a {
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
