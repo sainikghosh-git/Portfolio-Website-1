@@ -26,6 +26,7 @@ const ROOT = fs.realpathSync(__dirname);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
+  '.pdf': 'application/pdf',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -185,6 +186,7 @@ function buildCookie() {
 
 // ---- static files ----
 const PUBLIC_FILES = new Set([
+  '/output/pdf/Sainik-Ghosh-Resume.pdf',
   '/portfolio.css', '/case.js', '/index.html', '/admin.html', '/style.css', '/app.js', '/admin.js',
   '/robots.txt', '/sitemap.xml', '/contact.js', '/port1.jpg', '/google54e2507a54b9aa41.html',
 ]);
