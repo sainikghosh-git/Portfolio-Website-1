@@ -352,19 +352,16 @@
     });
   }
 
-  // Share pointer lighting and tilt across cards without a continuous animation loop.
+  // Move one light at most once per frame, only over the active project.
   let lightFrame = 0;
-  for (const card of document.querySelectorAll('#project-list .product, #skills .tools-group')) {
+  for (const card of document.querySelectorAll('#project-list .product')) {
     card.addEventListener('pointermove', e => {
       if (motion.matches || !finePointer.matches || e.pointerType !== 'mouse') return;
       cancelAnimationFrame(lightFrame);
       lightFrame = requestAnimationFrame(() => {
         const box = card.getBoundingClientRect();
-        const x = e.clientX - box.left, y = e.clientY - box.top;
-        card.style.setProperty('--light-x', x + 'px');
-        card.style.setProperty('--light-y', y + 'px');
-        card.style.setProperty('--pitch', (0.5 - y / box.height) * 5 + 'deg');
-        card.style.setProperty('--yaw', (x / box.width - 0.5) * 5 + 'deg');
+        card.style.setProperty('--light-x', e.clientX - box.left + 'px');
+        card.style.setProperty('--light-y', e.clientY - box.top + 'px');
       });
     });
     card.addEventListener('pointerleave', () => cancelAnimationFrame(lightFrame));
