@@ -62,6 +62,69 @@ a { color:inherit; }
 }
 .offer a, .tool-note a, .study-nav > a:hover:not(.btn-talk) { color:var(--accent); }
 .hero-description { color:#ceced5; }
+.hero-title { font-size:clamp(3.8rem,8vw,7.3rem); letter-spacing:-.06em; line-height:.94; margin-bottom:26px; }
+.title-line { width:fit-content; padding: .08em .08em .08em 0; margin-block:-.08em; overflow:clip; }
+.title-line span { display:block; }
+.highlight-name { transform:translateX(calc(var(--scene,0) * 14%)); }
+.highlight-name span::after {
+  content:""; display:inline-block; width:.115em; height:.115em; margin-left:.065em;
+  border-radius:50%; background:var(--accent-cyan);
+}
+@supports (background-clip:text) {
+  @media screen and (forced-colors:none) {
+    .highlight-name span {
+      -webkit-text-stroke:.014em #d2f8ff;
+      background:linear-gradient(105deg,#fff 5%,#9beaff 43%,transparent 50%) text;
+      background-size:245% 100%; background-position:calc(var(--scene,0) * 100%) 0;
+      color:transparent; text-shadow:none;
+    }
+  }
+}
+.portrait-arc { display:none; }
+#sequence-canvas { transform-origin:65% 23%; }
+@media screen and (min-width:769px) and (min-height:690px) {
+  .portrait-arc {
+    display:block; position:absolute; left:67%; top:60%; width:min(46vw,75vh);
+    mask-image:radial-gradient(ellipse 37% 55% at 46% 17%,transparent 70%,black);
+    transform:translate(-50%,-50%) rotate(calc(var(--scene,0) * 20deg)) scale(calc(1 + var(--scene,0) * .09));
+  }
+  .hero-description { max-width:min(38vw,524px); }
+  .arc-star { filter:drop-shadow(0 0 7px #00d2ff); }
+  @media (max-aspect-ratio:7/5) {
+    .portrait-arc { mask-image:linear-gradient(transparent 48%,black 77%); }
+  }
+}
+@media (min-width:769px) and (max-width:1080px) {
+  .still img { transform:translateX(19%); }
+  .stage-overlay { background:linear-gradient(90deg,#090910ed,#090910b8 39%,#09091047 72%,#09091085); }
+  .hero-title { font-size:min(9.7vw,5.8rem); }
+  .hero-description, .hero-role-bar { max-width:45vw; }
+  .portrait-arc { left:71%; top:63%; width:56vw; }
+}
+@media (max-width:768px) {
+  .hero-title { font-size:clamp(3.6rem,17vw,5.8rem); }
+  #sequence-canvas { transform-origin:50% 30%; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .title-line span { animation:name-in .9s var(--ease-smooth) backwards; }
+  .highlight-name span { animation-delay:.11s; }
+  @keyframes name-in { from { transform:translateY(110%) skewY(5deg); } }
+  .portrait-arc path:first-of-type {
+    stroke-dasharray:1;
+    animation:draw-arc 1.3s cubic-bezier(.55,0,.15,1) .15s backwards;
+  }
+  @keyframes draw-arc { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  .arc-star { animation:glint .55s .67s backwards; transform-origin:161px 382px; }
+  @keyframes glint { from { transform:scale(0) rotate(-65deg); } }
+  @media (min-width:769px) and (min-height:670px) {
+    .enhanced .hero-track::after { content:""; display:block; height:44svh; }
+    .enhanced .hero-section { position:sticky; top:80px; }
+  }
+  @media (max-width:768px) and (min-height:700px) {
+    .enhanced .hero-track::after { content:""; display:block; height:22svh; }
+    .enhanced .hero-section { position:sticky; top:40px; }
+  }
+}
 .nav-list { position:relative; --pill-pad:16px; }
 .nav-list::before {
   content:""; position:absolute; left:calc(-1 * var(--pill-pad)); top:-19px; height:38px;
@@ -146,6 +209,14 @@ a { color:inherit; }
   .product:hover::after { opacity:1; }
   .product:hover { transform:translateY(-4px); box-shadow:0 16px 32px #0005; }
   .product:hover .shot img { transform:scale(1.035); }
+  .product .shot::after {
+    content:"↗" / ""; display:grid; place-items:center; position:absolute; right:16px; bottom:16px;
+    width:46px; height:46px; border-radius:50%; background:var(--accent); color:#0e0d11;
+    box-shadow:0 4px 20px #0004; font:500 1.6rem/1 var(--font-mono);
+    transform:translate(-10px,10px) scale(.65); opacity:0;
+    transition:transform .42s var(--ease-smooth),opacity .22s;
+  }
+  .product .shot:is(:hover,:focus-visible)::after { transform:none; opacity:1; }
   .read:hover span { transform:translateX(4px); }
   .read { position:relative; }
   .read::after {
@@ -201,14 +272,13 @@ a { color:inherit; }
    Keep the original static layout where scroll timelines aren't supported. */
 @supports (animation-timeline:view()) and (animation-range:cover 15% cover 55%) {
   @media screen and (prefers-reduced-motion:no-preference) {
-    .hero-text-col, .hero-meta-col {
-      animation:recede linear both;
-      animation-timeline:scroll(root);
-      animation-range:0 75vh;
-      transform-origin:left center;
+    .product .shot { view-timeline-name:--preview; }
+    .product .shot img {
+      animation:focus-shot linear both;
+      animation-timeline:--preview;
+      animation-range:cover 0% cover 32%;
     }
-    .hero-meta-col { --drift:8vh; }
-    @keyframes recede { to { translate:0 var(--drift,4vh); scale:.96; opacity:.78; } }
+    @keyframes focus-shot { from { scale:1.14; } to { scale:1; } }
 
     .about-card, .contact-banner { view-timeline-name:--panel; }
     .about-card::after, .contact-banner::before {

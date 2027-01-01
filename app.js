@@ -16,7 +16,9 @@
   const failed = new Set();
   const timeline = document.querySelector('#timeline-progress');
   const prompt = document.querySelector('#scroll-prompt');
-  const hero = document.querySelector('#hero');
+  const hero = document.querySelector('#hero .hero-section');
+  const title = hero.querySelector('.hero-title');
+  const arc = document.querySelector('.portrait-arc');
   const stage = document.querySelector('#stage');
   const shade = stage.querySelector('.stage-shade');
   const nav = document.querySelector('#main-nav');
@@ -38,7 +40,7 @@
     direction = index > center ? 1 : -1;
     center = index;
     queue = [index, index + direction, index - direction];
-    const ahead = Math.round(target * last);
+    const ahead = Math.round(frameAt(target));
     if (Math.abs(ahead - index) > 2 && !files.has(ahead)) queue.push(ahead);
     for (let i = 2; i <= capacity / 2; i++) {
       queue.push(index + i * direction);
@@ -88,7 +90,7 @@
         cache.get(far).close?.();
         cache.delete(far);
       }
-      if (Math.abs(i - progress * last) <= 1 || !cache.has(center)) schedule();
+      if (Math.abs(i - frameAt(progress)) <= 1 || !cache.has(center)) schedule();
     } catch {
       failed.add(i);
     } finally {
@@ -131,6 +133,26 @@
   }
 
   let offset = 0, extent, heroHeight, stops, pills, active = -1, previousTime = 0;
+  let hold = 0, opening = 0, scene = -1;
+
+  // Give the visible portrait more of the sequence before About covers it.
+  // The page progress bar and anchor navigation still follow native scrolling.
+  function frameAt(fraction) {
+    if (fraction < opening) return 46 * fraction / opening;
+    return 46 + (last - 46) * (fraction - opening) / (1 - opening);
+  }
+
+  function composeHero(y) {
+    const next = motion.matches ? 0 : Math.min(1, Math.max(0, y / (hold || heroHeight * .38)));
+    if (next !== scene) {
+      scene = next;
+      title.style.setProperty('--scene', scene);
+      canvas.style.transform = 'scale(' + (1 + scene * .13) + ')';
+      arc.style.setProperty('--scene', scene);
+    }
+    const fade = Math.min(1, Math.max(0, (y - hold) / (heroHeight * .65)));
+    if (arc.style.opacity !== String(1 - fade)) arc.style.opacity = 1 - fade;
+  }
   let layoutDirty = true, scrollDirty = true;
   let preview = -1, destination = -1;
   function highlight() {
@@ -151,9 +173,11 @@
     const scale = Math.min(devicePixelRatio || 1, (compact ? 720 : 1280) / width,
       (compact ? 405 : 720) / height);
     const w = Math.round(width * scale), h = Math.round(height * scale);
-    const shift = innerWidth >= 1024 ? w * 0.14 : 0;
+    const shift = w * (innerWidth > 1080 ? .14 : innerWidth > 768 ? .19 : 0);
     extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     heroHeight = hero.offsetHeight;
+    hold = hero.parentElement.offsetHeight - heroHeight;
+    opening = Math.min(.5, (hold + heroHeight * .64) / extent);
     stops = sections.map(section => section.getBoundingClientRect().top + scrollY - innerHeight * 0.35);
     pills = [...list.children].map(item => ({
       x: item.offsetLeft, y: item.offsetTop + item.offsetHeight / 2, width: item.offsetWidth
@@ -171,7 +195,7 @@
   function updateScroll() {
     const y = scrollY;
     target = Math.min(1, Math.max(0, y / extent));
-    const opacity = String(Math.min(0.76, Math.max(0, y / heroHeight - 0.12)));
+    const opacity = String(Math.min(0.76, Math.max(0, (y - hold) / heroHeight - 0.12)));
     if (shade.style.opacity !== opacity) shade.style.opacity = opacity;
     const next = target >= 0.995 ? stops.length - 1 :
       stops.reduce((a,stop,i) => y >= stop ? i : a, -1);
@@ -193,10 +217,11 @@
     const diff = target - progress;
     progress = motion.matches || Math.abs(diff) < 0.0001
       ? target : progress + diff * (1 - Math.exp(-dt / (compact ? 75 : 95)));
+    composeHero(progress * extent);
     timeline.style.transform = 'scaleX(' + progress + ')';
     prompt.classList.toggle('is-hidden', progress > 0.015);
     if (ctx && !motion.matches) {
-      const position = Math.round(progress * last * 32) / 32;
+      const position = Math.round(frameAt(progress) * 32) / 32;
       prioritize(Math.round(position));
       drawFrame(position);
     }

@@ -117,7 +117,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="stylesheet" href="/portfolio.css?v=portrait-2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e0d11'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23f5f5f7' text-anchor='middle'>SG</text></svg>">
 </head>
 <body>
@@ -136,6 +136,18 @@
     </picture>
     <canvas id="sequence-canvas"></canvas>
     <div class="stage-overlay"></div>
+    <svg class="portrait-arc" viewBox="0 0 640 420" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="arc-light" x1="0" x2="1">
+          <stop stop-color="#00d2ff"/>
+          <stop offset=".55" stop-color="#d9faff"/>
+          <stop offset="1" stop-color="#b8acff"/>
+        </linearGradient>
+      </defs>
+      <path pathLength="1" stroke="url(#arc-light)" stroke-width="1.3"
+        d="M196 124C104 218 50 327 105 365C183 419 415 310 556 162C657 56 607 4 466 52"/>
+      <path class="arc-star" fill="#e7fbff" d="M161 363Q163 380 180 382Q163 384 161 401Q159 384 142 382Q159 380 161 363"/>
+    </svg>
     <div class="stage-shade"></div>
   </div>
 
@@ -187,7 +199,8 @@
   <main class="page-content" id="main-content" tabindex="-1">
 
     <!-- 1. HERO SECTION -->
-    <section class="hero-section" id="hero">
+    <section class="hero-track" id="hero">
+    <div class="hero-section">
       <div class="hero-grid">
         <div class="hero-text-col">
           <span class="hero-kicker">
@@ -195,8 +208,8 @@
           </span>
 
           <h1 class="hero-title">
-            <span class="title-line">SAINIK</span>
-            <span class="title-line highlight-name">GHOSH</span>
+            <span class="title-line"><span>SAINIK</span></span>
+            <span class="title-line highlight-name"><span>GHOSH</span></span>
           </h1>
 
           <div class="hero-role-bar">
@@ -231,8 +244,8 @@
         </div>
         <span class="scroll-prompt-text">SCROLL TO EXPLORE</span>
       </div>
+    </div>
     </section>
-
 
     <section class="about-section" id="about">
       <div class="about-card">
@@ -742,7 +755,7 @@
 
   </main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=portrait-2"></script>
 <script src="contact.js"></script>
 </body>
 </html>
