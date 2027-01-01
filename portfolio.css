@@ -93,7 +93,10 @@ a { color:inherit; }
 .section-kicker { font:500 .8rem var(--font-mono); letter-spacing:.14em; color:var(--accent); display:block; margin-bottom:8px; }
 #work, #services, #about, #skills, #process, #contact { padding-block:clamp(44px,5vw,78px); }
 #project-list { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:22px; }
-.product { background:rgba(22,21,28,.93); border-radius:16px; box-shadow:0 8px 20px #0002; }
+.product {
+  position:relative; background:rgba(22,21,28,.93); border-radius:16px; box-shadow:0 8px 20px #0002;
+  transition:transform .42s var(--ease-smooth),border-color .3s,box-shadow .42s;
+}
 .shot { display:block; overflow:hidden; aspect-ratio:1.82; background:#1e1e26; position:relative; }
 .shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .5s var(--ease-smooth),opacity .24s ease; }
 .shot.loading img { opacity:0; }
@@ -131,12 +134,27 @@ a { color:inherit; }
 .read { display:inline-flex; align-items:center; gap:6px; min-height:var(--control-height); text-decoration:none; font-size:.82rem; }
 .read span { color:var(--accent); font-size:1rem; transition:transform .25s; }
 .product:is(:hover,:focus-within) { border-color:color-mix(in srgb,var(--accent) 45%,transparent); }
-.read:hover { color:white; }
+.read:is(:hover,:focus-visible) { color:white; }
 .product:hover { transform:none; box-shadow:0 10px 26px #0003; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .product:hover { transform:translateY(-2px); }
-  .product:hover .shot img { transform:scale(1.018); }
-  .read:hover span { transform:translateX(2px); }
+  .product::after {
+    content:""; position:absolute; pointer-events:none; width:420px; height:420px; top:-210px; left:-210px;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 13%,transparent),transparent);
+    transform:translate(var(--light-x,50%),var(--light-y,50%));
+    opacity:0; transition:opacity .32s,transform .16s ease-out;
+  }
+  .product:hover::after { opacity:1; }
+  .product:hover { transform:translateY(-4px); box-shadow:0 16px 32px #0005; }
+  .product:hover .shot img { transform:scale(1.035); }
+  .read:hover span { transform:translateX(4px); }
+  .read { position:relative; }
+  .read::after {
+    content:""; position:absolute; inset:auto 0 5px; height:1px; background:var(--accent);
+    transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease-smooth);
+  }
+  .read:hover::after { transform:scaleX(1); }
+  .skill-badge img { transition:transform .36s var(--ease-smooth); }
+  .skill-badge:hover img { transform:scale(1.12); }
 }
 @media(max-width:1060px) {
   #project-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
@@ -167,6 +185,81 @@ a { color:inherit; }
 #skills .skill-badge { padding:10px 14px; font-size:.92rem; }
 .tool-note { margin-top:14px; color:#bfbdca; }
 .step-desc { font-size:.95rem; }
+
+/* Stagger only cards that share a row. Keep hover transforms independent. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @media (min-width:1061px) {
+    .product:nth-child(3n+2) { --delay:65ms; }
+    .product:nth-child(3n) { --delay:130ms; }
+  }
+  @media (min-width:681px) and (max-width:1060px) {
+    .product:nth-child(even) { --delay:65ms; }
+  }
+}
+
+/* The browser scrubs these effects with native scroll, including in reverse.
+   Keep the original static layout where scroll timelines aren't supported. */
+@supports (animation-timeline:view()) and (animation-range:cover 15% cover 55%) {
+  @media screen and (prefers-reduced-motion:no-preference) {
+    .hero-text-col, .hero-meta-col {
+      animation:recede linear both;
+      animation-timeline:scroll(root);
+      animation-range:0 75vh;
+      transform-origin:left center;
+    }
+    .hero-meta-col { --drift:8vh; }
+    @keyframes recede { to { translate:0 var(--drift,4vh); scale:.96; opacity:.78; } }
+
+    .about-card, .contact-banner { view-timeline-name:--panel; }
+    .about-card::after, .contact-banner::before {
+      animation:orbit linear both;
+      animation-timeline:--panel;
+      animation-range:cover 0% cover 75%;
+    }
+    @keyframes orbit {
+      from { transform:translate(18%,-24%) scale(.76); }
+      to { transform:translate(-8%,18%) scale(1.06); }
+    }
+    .page-content :is(.section-header,.process-intro) { position:relative; view-timeline-name:--heading; }
+    .page-content :is(.section-header,.process-intro)::after {
+      content:""; position:absolute; inset:auto 0 -1px; height:1px; transform-origin:left;
+      background:linear-gradient(90deg,var(--accent-cyan),transparent 88%);
+      animation:trace linear both;
+      animation-timeline:--heading;
+      animation-range:cover 5% cover 42%;
+    }
+    @keyframes trace { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+    /* Follow the five milestones across a single row, or each step on stacked layouts. */
+    .process-timeline { view-timeline-name:--steps; }
+    .process-step { --start:10%; --end:20%; }
+    .process-step:nth-child(2) { --start:20%; --end:30%; }
+    .process-step:nth-child(3) { --start:30%; --end:40%; }
+    .process-step:nth-child(4) { --start:40%; --end:50%; }
+    .process-step:nth-child(5) { --start:50%; --end:60%; }
+    .step-line::after {
+      content:""; display:block; width:100%; height:100%; background:var(--accent-cyan);
+      transform-origin:left; animation:trace linear both;
+    }
+    .step-icon { animation:illuminate linear both; }
+    @keyframes illuminate {
+      55%, to { color:var(--accent-cyan); border-color:#00d2ff66; background:#00d2ff12; }
+    }
+    .step-line::after, .step-icon {
+      animation-timeline:--steps;
+      animation-range:cover var(--start) cover var(--end);
+    }
+    @media (max-width:1080px) {
+      .process-timeline .process-step { view-timeline-name:--steps; --start:12%; --end:50%; }
+    }
+    @media (max-width:768px) {
+      .step-num-box { align-self:stretch; align-items:center; }
+      .step-line { height:auto; }
+      .step-line::after { transform-origin:top; animation-name:trace-down; }
+      @keyframes trace-down { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+    }
+  }
+}
 #contact .contact-input { font-family:inherit; color-scheme:dark; }
 #contact .contact-label { line-height:1.5; letter-spacing:.06em; }
 #contact .contact-submit-row { flex-wrap:wrap; }

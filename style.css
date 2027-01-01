@@ -2716,9 +2716,12 @@ a:active, button:active { opacity:.78; }
 #contact .contact-input:focus { border-color:var(--accent-cyan); }
 #contact .contact-input[aria-invalid=true] { border-color:#ff9999; }
 #contact .contact-status { font-size:.94rem; line-height:1.5; }
-@media (prefers-reduced-motion:no-preference) {
-  .entered { animation:arrive .55s var(--ease-smooth); }
-  @keyframes arrive { from { opacity:.5; transform:translateY(14px); } }
+@media (prefers-reduced-motion:reduce) {
+  #sequence-canvas { display:none; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .entered { animation:arrive .68s var(--ease-smooth) var(--delay,0ms) backwards; }
+  @keyframes arrive { from { opacity:.52; translate:0 22px; } }
 }
 @media(min-width:1024px) { .still img { transform:translateX(14%); } }
 

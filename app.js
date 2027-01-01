@@ -331,6 +331,21 @@
     });
   }
 
+  // Move one light at most once per frame, only over the active project.
+  let lightFrame = 0;
+  for (const card of document.querySelectorAll('#project-list .product')) {
+    card.addEventListener('pointermove', e => {
+      if (motion.matches || !finePointer.matches || e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(lightFrame);
+      lightFrame = requestAnimationFrame(() => {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--light-x', e.clientX - box.left + 'px');
+        card.style.setProperty('--light-y', e.clientY - box.top + 'px');
+      });
+    });
+    card.addEventListener('pointerleave', () => cancelAnimationFrame(lightFrame));
+  }
+
   if ('IntersectionObserver' in window && !motion.matches) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
@@ -338,7 +353,7 @@
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll('.work-card, .offer, .about-card, .process-step, .contact-banner')
+    document.querySelectorAll('.work-card, .offer, .about-card, .process-step, .contact-banner, #skills .tools-group')
       .forEach(el => observer.observe(el));
   }
 
